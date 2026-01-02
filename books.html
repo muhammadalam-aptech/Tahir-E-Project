@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RhythmX Music Store</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{ 
+            background: linear-gradient(to bottom, #101018, #121212);
+            color: #f8f9fa;
+        }
+
+        a {
+            
+            text-decoration: none;
+            
+            
+        }
+
+        /* Navbar */
+            .navbar {
+      background: rgba(0, 0, 0, 0.7) !important;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-link {
+      color: #f8f9fa !important;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #0ff !important;
+      text-shadow: 0 0 8px #0ff;
+    }
+
+    /* ================= BUTTON ================= */
+    .btn-neon {
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: none;
+  color: #000;
+  background: linear-gradient(90deg, #0ff, #f0f);
+  transition: all 0.3s;
+}
+.btn-neon:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+        /* Hero Section Styles */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-section h1 {
+            font-weight: 700;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3rem;
+        }
+
+        .hero-section p {
+            text-shadow: 0 0 10px #0ff, 0 0 20px #ff00ff;
+        }
+
+        /* Album Cards */
+        .album-card {
+            border-radius: 1rem;
+            overflow: hidden;
+            background-color: #1a1a2e;
+            border: 1px solid #2a2a3d;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .album-card:hover {
+            transform: translateY(-8px);
+            border-color: #0ff;
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.6);
+        }
+
+        .album-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .album-card:hover .album-image {
+            transform: scale(1.1);
+        }
+
+        /* Overlay */
+        .album-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.95), rgba(26, 26, 46, 0));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .album-card:hover .album-overlay {
+            opacity: 1;
+        }
+
+        .badge-type {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background-color: #0ff;
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(0, 255, 255, 0.3);
+            border: none;
+            border-radius: 50%;
+            padding: 0.25rem 0.4rem;
+            opacity: 0;
+            transition: opacity 0.3s, background 0.3s;
+        }
+
+        .album-card:hover .heart-btn {
+            opacity: 1;
+        }
+
+        .btn-overlay {
+            width: 100%;
+        }
+
+        h2.display-5 {
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff, 0 0 20px #ff00ff;
+        }
+
+        p.text-muted {
+            color: #b0b0b0 !important;
+        }
+
+        /* Filters */
+        .form-control,
+        .form-select {
+            background-color: #121121;
+            color: #f8f9fa;
+            border: 1px solid #2a2a3d;
+        }
+
+        .form-control::placeholder {
+            color: #b0b0b0;
+        }
+
+        .form-select option {
+            background-color: #121121;
+            color: #f8f9fa;
+        }
+
+        /* Neon Button Styling */
+        .btn-outline-warning {
+            color: rgb(0, 242, 255);
+            border-color: rgb(0, 242, 255);
+            text-shadow: 0 0 8px #0ff, 0 0 20px #ff00ff;
+        }
+
+        .btn-outline-warning:hover {
+            color: #000;
+            background-color: transparent;
+            border-color: #0ff;
+            box-shadow: 0 0 15px #0ff;
+        }
+
+       
+
+        /* Hover animation */
+        .album-card:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            transform: translateY(-10px);
+        }
+
+        .btn-neon {
+            padding: rem 10.4rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            border: none;
+            color: #000;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            transition: all 0.3s;
+        }
+
+        .btn-neon:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+         footer {
+      background-color: #101018;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: #aaa;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff;
+    }
+
+    .footer-social {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+    </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+
+      <!-- Logo + Brand with Music Icon -->
+      <a class="navbar-brand d-flex align-items-center fw-bold fs-2 me-4" href="index.html">
+        <i class="bi bi-headphones fs-3 me-2 text-info"></i>
+
+        <span style="background: linear-gradient(90deg,#0ff,#f0f);
+                   -webkit-background-clip:text;
+                   -webkit-text-fill-color:transparent;">
+          Rhythm Store
+        </span>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu"
+        aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="artists.html">Artists</a>
+          </li>
+
+          <!-- Albums Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Albums
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="album.html"> Albums</a></li>
+              <li><a class="dropdown-item" href="books.html">Books&Magazines</a></li>
+            </ul>
+          </li>
+
+          <!-- Offers Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Offers
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="offers.html">Current Offers</a></li>
+              <li><a class="dropdown-item" href="pricelist.html">Price List</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="liveshows.html">Live Shows</a>
+          </li>
+
+          <a href="membership.html" class="btn btn-neon btn-sm">
+            <i class="bi bi-gem me-1"></i> Membership
+          </a>
+
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section position-relative overflow-hidden">
+        <video autoplay muted loop class="hero-video">
+            <source src="books.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="overlay">
+            <div class="container text-center text-white">
+                <h1 class="display-3 fw-bold mb-4">Welcome to RhythmX</h1>
+                <p class="lead mb-4">Where emotions find their rhythm</p>
+                <a href="#albums-section" class="btn btn-neon btn-lg"> Explore Our Books & Magazines </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main class="pt-5 mt-5">
+        <!-- Featured Albums -->
+        <section class="py-5">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+                    <div>
+                        <h2 class="display-5 fw-bold mb-2">Featured <span>Picks</span></h2>
+                        <p class="text-muted">Handpicked classics and new releases</p>
+                    </div>
+                    <a href="#albums-section" class="btn btn-outline-primary mt-3 mt-md-0">View All </a>
+                </div>
+                <div class="row g-4" id="featured-albums"></div>
+            </div>
+        </section>
+
+        <!-- Albums Section -->
+        <section class="py-5" id="albums-section">
+            <div class="container">
+                <!-- Filters -->
+                <div class="row mb-4 g-2">
+                    <div class="col-md-4 position-relative">
+                        <i class="bi bi-search position-absolute"
+                            style="left: 10px; top: 50%; transform: translateY(-50%);"></i>
+                        <input type="text" id="searchInput" class="form-control ps-4"
+                            placeholder="Search by title, artist, or year...">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="categoryFilter" class="form-select">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="typeFilter" class="form-select">
+                            <option value="all">All Types</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex toggle-view">
+                        <button class="btn btn-outline-light flex-fill me-1" id="gridBtn"><i
+                                class="bi bi-grid-3x3-gap"></i></button>
+                        <button class="btn btn-outline-light flex-fill" id="listBtn"><i class="bi bi-list"></i></button>
+                    </div>
+                </div>
+
+                <p class="text-muted" id="albumCount"></p>
+                <div class="row g-4" id="albumsGrid"></div>
+                <div class="text-center py-4" id="noAlbums" style="display:none;">
+                    <p class="text-muted h5">No albums found matching your criteria</p>
+                </div>
+            </div>
+        </section>
+
+        
+    <!-- Footer -->
+    <footer class="bg-dark text-light">
+      <div class="container-fluid px-5 pt-5 pb-4">
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">RhythmX</h5>
+            <p>Your ultimate music hub — concerts, albums, artists & instruments all in one place.</p>
+            <p>Visit us: 123 Music Street, Your City</p>
+            <p>Email: info@rhythmx.com | Phone: +1 234 567 890</p>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="artists.html" class="footer-link">Artists</a></li>
+              <li><a href="album.html" class="footer-link">Albums</a></li>
+              <li><a href="membership.html" class="footer-link">Membership</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+              <li><a href="#" class="footer-link">Live Shows</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Services</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="footer-link">Music Lessons</a></li>
+              <li><a href="#" class="footer-link">Instrument Rentals</a></li>
+              <li><a href="#" class="footer-link">Event Bookings</a></li>
+              <li><a href="#" class="footer-link">Custom Playlists</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Newsletter</h5>
+            <p>Subscribe for the latest music updates, events & offers.</p>
+            <form class="d-flex">
+              <input type="email" class="form-control me-2" placeholder="Email Address">
+              <button class="btn btn-neon" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center">
+          <p>&copy; 1985-2025 RhythmX. All Rights Reserved.</p>
+          <a href="#" class="footer-social me-2"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-twitter fs-4"></i></a>
+          <a href="#" class="footer-social"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+    </footer>
+
+        <!-- JS -->
+        <script>
+            const featuredBooks = [
+
+                { "id": 1, "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "category": "Books", "year": 1925, "type": "Hardcover", "price": 15.99, "image": "great.jpg", "pdf": ".pdf" },
+                { "id": 2, "title": "Top 100 Companies 2025", "author": "Various", "category": "Magazines", "year": 2025, "type": "Magazine", "price": 7.99, "image": "articleone.jpg", "pdf": ".pdf" },
+                { "id": 3, "title": "Harry Potter ", "author": "J.K. Rowling", "category": "Books", "year": 1997, "type": "Paperback", "price": 12.99, "image": "harryporter.jpg", "pdf": "pdfs/harry_potter1.pdf" },
+                { "id": 4, "title": "TIME: World Leaders Edition", "author": "Various", "category": "Magazines", "year": 2024, "type": "Magazine", "price": 6.99, "image": "saveme.webp", "pdf": "pdfs/time_world_leaders.pdf" },
+
+            ];
+
+            const books = [
+                { "id": 5, "title": "The Subtle Art of Not Giving", "author": "Mark Manson", "category": "Books", "year": 2016, "type": "Paperback", "price": 14.99, "image": "subtleart.jpg", "pdf": "pdfs/subtle_art.pdf" },
+
+                { "id": 1, "title": "To Kill a Mockingbird", "author": "Harper Lee", "category": "Books", "year": 1960, "type": "Hardcover", "price": 14.99, "image": "mockingbird.jpg" },
+
+                { "id": 2, "title": "National Geographic: July 2023", "author": "Various", "category": "Magazines", "year": 2023, "type": "Magazine", "price": 5.99, "image": "national.jpg" },
+
+                { "id": 3, "title": "1984", "author": "George Orwell", "category": "Magazines", "year": 1949, "type": "Paperback", "price": 12.99, "image": "1984.webp" },
+
+                { "id": 9, "title": " A Brief History of Humankind", "author": "Yuval Noah Harari", "category": "Books", "year": 2011, "type": "Hardcover", "price": 18.99, "image": "sapiens.jpeg", "pdf": "pdfs/sapiens.pdf" },
+
+                { "id": 10, "title": "Vogue: March 2025", "author": "Various", "category": "Magazines", "year": 2025, "type": "Magazine", "price": 8.49, "image": "vogue.jpg", "pdf": "pdfs/vogue_march2025.pdf" },
+
+                { "id": 11, "title": "The Alchemist", "author": "Paulo Coelho", "category": "Books", "year": 1988, "type": "Paperback", "price": 13.49, "image": "alchemist.webp", "pdf": "pdfs/alchemist.pdf" },
+
+                { "id": 12, "title": "National Geographic: Science Special", "author": "Various", "category": "Magazines", "year": 2024, "type": "Magazine", "price": 6.49, "image": "geoone.jpg", "pdf": "pdfs/natgeo_science.pdf" },
+
+                { "id": 13, "title": "Becoming", "author": "Michelle Obama", "category": "Books", "year": 2018, "type": "Hardcover", "price": 19.99, "image": "becoming.webp", "pdf": "pdfs/becoming.pdf" },
+
+                { "id": 14, "title": "Reader’s Digest: Health", "author": "Various", "category": "Magazines", "year": 2025, "type": "Magazine", "price": 5.49, "image": "readers.jpg", "pdf": "pdfs/readers_digest_health.pdf" },
+
+                { "id": 15, "title": "Pride and Prejudice", "author": "Jane Austen", "category": "Books", "year": 1813, "type": "Hardcover", "price": 11.99, "image": "pride.jpg", "pdf": "pdfs/pride_prejudice.pdf" },
+
+                { "id": 16, "title": "Sports: Top Athletes", "author": "Various", "category": "Magazines", "year": 2025, "type": "Magazine", "price": 7.29, "image": "athletes.jpg", "pdf": "pdfs/sports_illustrated.pdf" },
+
+                { "id": 17, "title": "The Hobbit", "author": "J.R.R. Tolkien", "category": "Books", "year": 1937, "type": "Paperback", "price": 14.49, "image": "hobbit.jpg", "pdf": "pdfs/hobbit.pdf" },
+
+                { "id": 18, "title": "Scientific American: Space", "author": "Various", "category": "Magazines", "year": 2024, "type": "Magazine", "price": 6.99, "image": "too.webp", "pdf": "pdfs/sciam_space.pdf" },
+
+                { "id": 19, "title": "The Da Vinci Code", "author": "Dan Brown", "category": "Books", "year": 2003, "type": "Paperback", "price": 13.99, "image": "vinci.webp", "pdf": "pdfs/da_vinci_code.pdf" },
+
+                { "id": 20, "title": "Economist: World Affairs", "author": "Various", "category": "Magazines", "year": 2025, "type": "Magazine", "price": 8.99, "image": "economist.jpg", "pdf": "pdfs/economist_world.pdf" },
+
+                { "id": 21, "title": "Atomic Habits", "author": "James Clear", "category": "Books", "year": 2018, "type": "Paperback", "price": 16.99, "image": "atomic.jpg", "pdf": "pdfs/atomic_habits.pdf" },
+
+{ "id": 22, "title": "Rich Dad Poor Dad", "author": "Robert Kiyosaki", "category": "Books", "year": 1997, "type": "Paperback", "price": 14.49, "image": "rich.jpg", "pdf": "pdfs/rich_dad_poor_dad.pdf" },
+
+{ "id": 23, "title": "TIME: Person of the Year 2024", "author": "Various", "category": "Magazines", "year": 2024, "type": "Magazine", "price": 7.49, "image": "person.jpeg", "pdf": "pdfs/time_person_year.pdf" },
+
+{ "id": 24, "title": "Think and Grow Rich", "author": "Napoleon Hill", "category": "Books", "year": 1937, "type": "Hardcover", "price": 13.99, "image": "think.jpg", "pdf": "pdfs/think_and_grow_rich.pdf" },
+
+{ "id": 25, "title": "National Geographic: Wild Life", "author": "Various", "category": "Magazines", "year": 2024, "type": "Magazine", "price": 6.99, "image": "wildlife.avif", "pdf": "pdfs/natgeo_wildlife.pdf" },
+
+{ "id": 26, "title": "The Power of Now", "author": "Eckhart Tolle", "category": "Books", "year": 1997, "type": "Paperback", "price": 15.49, "image": "power.jpg", "pdf": "pdfs/power_of_now.pdf" },
+
+{ "id": 27, "title": "Forbes: Billionaires Special", "author": "Various", "category": "Magazines", "year": 2025, "type": "Magazine", "price": 8.99, "image": "billion.jpg", "pdf": "pdfs/forbes_billionaires.pdf" },
+
+{ "id": 28, "title": "The Psychology of Money", "author": "Morgan Housel", "category": "Books", "year": 2020, "type": "Paperback", "price": 16.49, "image": "money.jpg", "pdf": "pdfs/psychology_of_money.pdf" }
+
+            ];
+
+            // Use featuredBooks for the featured section
+            let currentData = books; // main albums grid
+
+            // DOM references
+            const featuredContainer = document.getElementById('featured-albums');
+            const albumsGrid = document.getElementById('albumsGrid');
+            const albumCount = document.getElementById('albumCount');
+            const noAlbums = document.getElementById('noAlbums');
+            const searchInput = document.getElementById('searchInput');
+            const typeFilter = document.getElementById('typeFilter');
+            const categoryFilter = document.getElementById('categoryFilter');
+
+            // Render albums/cards
+            function renderAlbums(container, albumList) {
+                container.innerHTML = '';
+                albumList.forEach(album => {
+                    const card = document.createElement('div');
+                    card.className = 'col-12 col-sm-6 col-lg-3';
+                    card.innerHTML = `
+        <div class="album-card">
+            <div class="position-relative">
+                <a href="${album.pdf}" target="_blank">
+                    <img src="${album.image}" class="album-image" alt="${album.title}">
+                </a>
+                <span class="badge badge-type">${album.type}</span>
+                <button class="heart-btn"><i class="bi bi-heart-fill text-danger"></i></button>
+                <div class="album-overlay">
+                    <h5 class="fw-bold mb-1">
+                        <a href="${album.pdf}" target="_blank" class="text-warning text-decoration-none">${album.title}</a>
+                    </h5>
+                    <p class="text-warning mb-1">${album.author}</p>
+                    <div class="mb-2">
+                        <span class="badge bg-warning text-dark">${album.type}</span>
+                        <span class="ms-1">${album.year}</span>
+                        <span class="ms-1 text-capitalize">${album.category}</span>
+                    </div>
+                    <p class="fw-bold h5 text-warning">$${album.price}</p>
+                    <button class="btn btn-warning btn-overlay mt-2"><i class="bi bi-play-fill me-1"></i> Preview</button>
+                </div>
+            </div>
+            <div class="p-3">
+                <h5 class="fw-semibold mb-1">
+                    <a href="${album.pdf}" target="_blank" class="text-white text-decoration-none">${album.title}</a>
+                </h5>
+                <p class="text-mute mb-1">${album.author}</p>
+                <p class="text-mute mb-3">${album.year}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <p class="fw-bold h5 mb-0">$${album.price}</p>
+                    <button class="btn btn-primary btn-sm"><i class="bi bi-cart-fill me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>`;
+
+                    container.appendChild(card);
+                });
+            }
+
+
+            // Filter albums dynamically
+            function filterAlbums() {
+                const search = searchInput.value.toLowerCase();
+                const type = typeFilter.value.toLowerCase();
+                const category = categoryFilter.value.toLowerCase();
+
+                const filtered = currentData.filter(a => {
+                    const matchesSearch = a.title.toLowerCase().includes(search) || a.author.toLowerCase().includes(search) || a.year.toString().includes(search);
+                    const matchesType = type === 'all' || a.type.toLowerCase() === type;
+                    const matchesCategory = category === 'all' || a.category.toLowerCase() === category;
+                    return matchesSearch && matchesType && matchesCategory;
+                });
+
+                albumCount.textContent = `Showing ${filtered.length} albums`;
+                noAlbums.style.display = filtered.length === 0 ? 'block' : 'none';
+                renderAlbums(albumsGrid, filtered);
+            }
+
+            // Populate filters dynamically
+            function populateFilters() {
+                const types = [...new Set(currentData.map(a => a.type.toLowerCase()))];
+                const categories = [...new Set(currentData.map(a => a.category.toLowerCase()))];
+
+                typeFilter.innerHTML = '<option value="all">All Types</option>';
+                types.forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type;
+                    option.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+                    typeFilter.appendChild(option);
+                });
+
+                categoryFilter.innerHTML = '<option value="all">All Categories</option>';
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+                    categoryFilter.appendChild(option);
+                });
+            }
+
+            // Debounce helper
+            function debounce(func, delay) {
+                let timeout;
+                return function (...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), delay);
+                };
+            }
+
+            // Initialize
+            populateFilters();
+            renderAlbums(featuredContainer, featuredBooks); // featured section
+            filterAlbums(); // main albums grid
+
+            // Event listeners
+            searchInput.addEventListener('input', debounce(filterAlbums, 300));
+            typeFilter.addEventListener('change', filterAlbums);
+            categoryFilter.addEventListener('change', filterAlbums);
+        </script>
+</body>
+
+</html>

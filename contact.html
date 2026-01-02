@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - RhythmX</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+
+            background: linear-gradient(to bottom, #101018, #121212);
+            color: #f8f9fa;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.7) !important;
+            backdrop-filter: blur(6px);
+        }
+
+        .nav-link {
+            color: #f8f9fa !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #0ff !important;
+            text-shadow: 0 0 8px #0ff;
+        }
+
+        /* ================= BUTTON ================= */
+        .btn-neon {
+            padding: 0.4rem 1rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            border: none;
+            color: #000;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            transition: all 0.3s;
+        }
+
+        .btn-neon:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            width: 100vw;
+            min-height: 400px;
+            padding: 7rem 1rem 5rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.18), rgba(255, 0, 255, 0.18));
+            margin-left: calc(-50vw + 50%);
+        }
+
+        .hero-section h1 {
+            font-size: 60px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section p {
+            font-size: 1.25rem;
+            background: linear-gradient(90deg, #f0f, #0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contact Inputs */
+        .contact-input {
+            
+            color: #f8f9fa;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .contact-input:focus {
+            background-color: rgba(0, 0, 0, 0.8);
+            border-color: #0ff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            outline: none;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            transition: 0.3s;
+            color: #f8f9fa;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        /* Button Neon */
+        .btn-neon {
+            font-weight: 700;
+            border-radius: 0.75rem;
+            border: none;
+            color: #000;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            
+            transition: all 0.3s;
+        }
+
+        .btn-neon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 5px #0ff, 0 0 5px #f0f;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            padding: 15px;
+            transition: 0.3s;
+            color: #f8f9fa;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            
+        }
+
+
+
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: #0ff;
+            text-shadow: 0 0 6px #0ff, 0 0 12px #f0f;
+        }
+
+        iframe {
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+        }
+        .glass-card h3{
+            font-weight: 600;
+            color: #0ff;
+        }
+
+         footer {
+      background-color: #101018;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: #aaa;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff;
+    }
+
+    .footer-social {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+    
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+
+            <!-- Logo + Brand with Music Icon -->
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-2 me-4" href="index.html">
+                <i class="bi bi-headphones fs-3 me-2 text-info"></i>
+
+                <span style="background: linear-gradient(90deg,#0ff,#f0f);
+                   -webkit-background-clip:text;
+                   -webkit-text-fill-color:transparent;">
+                    Rhythm Store
+                </span>
+            </a>
+
+            <!-- Toggler -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu"
+                aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navmenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="artists.html">Artists</a>
+                    </li>
+
+                    <!-- Albums Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Albums
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="album.html"> Albums</a></li>
+                            <li><a class="dropdown-item" href="books.html">Books&Magazines</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Offers Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Offers
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="offers.html">Current Offers</a></li>
+                            <li><a class="dropdown-item" href="pricelist.html">Price List</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="liveshows.html">Live Shows</a>
+                    </li>
+                    
+                    <a href="membership.html" class="btn btn-neon btn-sm">
+                        <i class="bi bi-gem me-1"></i> Membership
+                    </a>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>Have questions? We’d love to hear from you. Visit our store or send a message.</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- Contact Info -->
+                <div class="col-lg-6">
+                    <div class="glass-card mb-4 d-flex align-items-start gap-3">
+                        <div class="icon-circle"><i class="bi bi-geo-alt"></i></div>
+                        <div>
+                            <h5>Location</h5>
+                            <p>North Nazimabad<br>Aptech<br>Music Aptech, MC 10001</p>
+                        </div>
+                    </div>
+                    <div class="glass-card mb-4 d-flex align-items-start gap-3">
+                        <div class="icon-circle"><i class="bi bi-telephone"></i></div>
+                        <div>
+                            <h5>Phone</h5>
+                            <p>+93100-2734-45</p>
+                            <small>Available during store hours</small>
+                        </div>
+                    </div>
+                    <div class="glass-card mb-4 d-flex align-items-start gap-3">
+                        <div class="icon-circle"><i class="bi bi-envelope"></i></div>
+                        <div>
+                            <h5>Email</h5>
+                            <p>tahirsiddiqui0005@gmail.com</p>
+                            <small>We respond within 24 hours</small>
+                        </div>
+                    </div>
+                    <div class="glass-card mb-4 d-flex align-items-start gap-3">
+                        <div class="icon-circle"><i class="bi bi-clock"></i></div>
+                        <div>
+                            <h5>Store Hours</h5>
+                            <p>Mon-Fri: 10am - 9pm<br>Sat: 10am - 9pm<br>Sun: 11am - 7pm</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.11976397304605!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1635959481000!5m2!1sen!2s"
+                            width="100%" height="300" allowfullscreen="" loading="lazy" title="Store Location"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-lg-6">
+                    <div class="glass-card p-4">
+                        <h3 class="mb-4">Send Us a Message</h3>
+       
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <input type="text" class="form-control contact-input" placeholder="Name" required>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="email" class="form-control contact-input" placeholder="Email" required>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <input type="text" class="form-control contact-input" placeholder="Subject" required>
+                            </div>
+                            <div class="mt-3">
+                                <textarea class="form-control contact-input" rows="5" placeholder="Message..."
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn-neon mt-4 w-100"><i class="bi bi-send me-2"></i>Send
+                                Message</button>
+                        </form>
+                        <p class="text-center mt-3 ">For special orders or bulk purchases, call us directly.
+                        </p>
+                    </div>
+                </div>
+                </section>
+
+
+                    
+    <!-- Footer -->
+<footer class="bg-dark text-light w-100 mt-5">
+  <div class="container-fluid px-5 pt-5 pb-4">
+    <div class="row">
+      
+      <!-- About / Brand -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">RhythmX</h5>
+        <p>Your ultimate music hub — concerts, albums, artists & instruments all in one place.</p>
+        <p>Visit us: 123 Music Street, Your City</p>
+        <p>Email: info@rhythmx.com | Phone: +1 234 567 890</p>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="artists.html" class="footer-link">Artists</a></li>
+          <li><a href="album.html" class="footer-link">Albums</a></li>
+          <li><a href="membership.html" class="footer-link">Membership</a></li>
+          <li><a href="contact.html" class="footer-link">Contact</a></li>
+          <li><a href="liveshows.html" class="footer-link">Live Shows</a></li>
+        </ul>
+      </div>
+      
+      <!-- Services -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">Services</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Music Lessons</a></li>
+          <li><a href="#" class="footer-link">Instrument Rentals</a></li>
+          <li><a href="#" class="footer-link">Event Bookings</a></li>
+          <li><a href="#" class="footer-link">Custom Playlists</a></li>
+        </ul>
+      </div>
+      
+      <!-- Newsletter -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">Newsletter</h5>
+        <p>Subscribe for the latest music updates, events & offers.</p>
+        <form class="d-flex flex-column flex-sm-row gap-2">
+          <input type="email" class="form-control" placeholder="Email Address" required>
+          <button class="btn btn-neon" type="submit">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary">
+
+    <!-- Social & Copyright -->
+    <div class="text-center">
+      <p>&copy; 1985-2025 RhythmX. All Rights Reserved.</p>
+      <a href="#" class="footer-social me-2"><i class="bi bi-facebook fs-4"></i></a>
+      <a href="#" class="footer-social me-2"><i class="bi bi-instagram fs-4"></i></a>
+      <a href="#" class="footer-social me-2"><i class="bi bi-twitter fs-4"></i></a>
+      <a href="#" class="footer-social"><i class="bi bi-youtube fs-4"></i></a>
+    </div>
+  </div>
+</footer>
+
+
+
+
+
+
+
+                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

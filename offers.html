@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers & Contests - RhythmX</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Orbitron:wght@600;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #0f0f15;
+      color: #f8f9fa;
+      scroll-behavior: smooth;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+
+    .fade-in {
+      animation: fadeInUp 0.9s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+
+    .neon-text {
+      background: linear-gradient(90deg, #f0f, #0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.7) !important;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-link {
+      color: #f8f9fa !important;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #0ff !important;
+      text-shadow: 0 0 8px #0ff;
+    }
+
+    /* ================= BUTTON ================= */
+    .btn-neon {
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: none;
+  color: #000;
+  background: linear-gradient(90deg, #0ff, #f0f);
+  transition: all 0.3s;
+}
+.btn-neon:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+
+     .hero {
+  width: 100vw;
+  min-height:400px;
+  padding: 7rem 1rem 5rem;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.18),
+    rgba(255, 0, 255, 0.18)
+  );
+  margin-left: calc(-50vw + 50%);
+}
+
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #0ff, #f0f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+
+    .hero p {
+      font-size: 1.25rem;
+      background: linear-gradient(90deg, #f0f, #0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+    }
+
+
+    .tahir {
+      font-size: x-large;
+      display: block;
+      text-align: center;
+      font-weight: 600;
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 10px #f0f;
+      margin-bottom: 1rem;
+    }
+
+
+
+
+    .btn-warm,
+    .btn-hero {
+      padding: 0.75rem 2rem;
+      font-weight: 700;
+      color: #000;
+      border-radius: 0.6rem;
+      border: none;
+      background: linear-gradient(90deg, #33e6ff, #ff6fe6);
+      box-shadow: 0 0 5px rgba(#00ddff);
+      transition: 0.3s ease;
+    }
+
+    .btn-warm:hover,
+    .btn-hero:hover {
+      box-shadow: 0 0 5px #00ddff, 0 0 5px #00ddff;
+      transform: translateY(-3px);
+    }
+
+
+
+    .shadow-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgb(#0f0f15);
+      transition: 0.35s;
+    }
+
+    .shadow-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba#0f0f15;
+      box-shadow: 0 0 10px rgb(7, 235, 235);
+    }
+
+    .offer-discount {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      font-size: 3rem;
+      font-weight: 800;
+      opacity: 0.15;
+    }
+
+
+    .bg-coral {
+      background: #ff6b6b;
+    }
+
+    .bg-burgundy {
+      background: #8c1c24;
+    }
+
+    .bg-amber {
+      background: #ffda0b;
+    }
+    
+    .bg-corals {
+      background: #6b7aff;
+    }
+
+    .bg-burgundys {
+      background: #1c8c1c;
+    }
+
+    .bg-ambers {
+      background: #ff810b;
+    }
+
+
+
+    .contest-card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .contest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 10px rgb(7, 235, 235);
+    }
+
+    .btn-tahir {
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: none;
+  color: #000;
+  background: linear-gradient(90deg, #0ff, #f0f);
+  transition: all 0.3s;
+}
+
+.btn-tahir:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+
+   
+    footer {
+      background-color: #101018;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: #aaa;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff;
+    }
+
+    .footer-social {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+    li {
+  list-style: none;
+}
+.neon-text{
+  font-size: 50px;
+}
+
+  </style>
+</head>
+
+<body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+
+    <!-- Logo + Brand with Music Icon -->
+    <a class="navbar-brand d-flex align-items-center fw-bold fs-2 me-4" href="index.html">
+        <i class="bi bi-headphones fs-3 me-2 text-info"></i>
+
+      <span style="background: linear-gradient(90deg,#0ff,#f0f);
+                   -webkit-background-clip:text;
+                   -webkit-text-fill-color:transparent;">
+        Rhythm Store
+      </span>
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu"
+            aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navmenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+
+        
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="artists.html">Artists</a>
+        </li>
+
+        <!-- Albums Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Albums
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="album.html">Albums</a></li>
+            <li><a class="dropdown-item" href="books.html">Books&Magazines</a></li>
+          </ul>
+        </li>
+
+        <!-- Offers Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Offers
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="offers.html">Current Offers</a></li>
+            <li><a class="dropdown-item" href="pricelist.html">Price List</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="liveshows.html">Live Shows</a>
+        </li>
+
+   <a href="membership.html" class="btn btn-neon btn-sm">
+  <i class="bi bi-gem me-1"></i> Membership
+</a>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+      <section class="hero ">
+        <div class="container">
+          <span class="tahir fw-semibold text-uppercase">Special Deals</span>
+          <h1 class="display-4 fw-bold  mt-3 mb-3">Offers & Contests</h1>
+          <p class="lead">
+            Discover exclusive deals, participate in exciting contests, and win amazing prizes at RhythmX.
+          </p>
+        </div>
+      </section>
+
+
+      <section class="py-5">
+  <div class="container fade-in">
+
+    <div class="d-flex align-items-center gap-2 mb-4">
+      <i data-lucide="percent" class="text-info" style="width:28px;height:28px;"></i>
+      <h2 class="fw-bold fs-3 neon-text">Current Offers</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Offer 1 -->
+      <div class="col-md-4">
+        <div class="shadow-card position-relative">
+          <div class="bg-coral text-white p-4 position-relative">
+            <div class="offer-discount">40%</div>
+            <i data-lucide="gift" style="width:32px;height:32px;"></i>
+            <h4 class="fw-bold mt-2">Winter Sale - Up to 40% Off</h4>
+            <p class="small opacity-75">
+              Get up to 40% off on selected CDs, DVDs, and vinyl records.
+            </p>
+          </div>
+          <div class="p-4">
+            <small class="text-secondary">Use Code</small>
+            <div class="fw-bold">WINTER40</div>
+            <small class="text-secondary">Valid Until</small>
+            <div>Dec 31, 2025</div>
+            <button class="btn-warm w-100 mt-3">Claim Offer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offer 2 -->
+      <div class="col-md-4">
+        <div class="shadow-card position-relative">
+          <div class="bg-burgundy text-white p-4 position-relative">
+            <div class="offer-discount">FREE</div>
+            <i data-lucide="gift" style="width:32px;height:32px;"></i>
+            <h4 class="fw-bold mt-2">Buy 2 Get 1 Free</h4>
+            <p class="small opacity-75">
+              Purchase any 2 albums and get the third one free.
+            </p>
+          </div>
+          <div class="p-4">
+            <small class="text-secondary">Use Code</small>
+            <div class="fw-bold">B2G1FREE</div>
+            <small class="text-secondary">Valid Until</small>
+            <div>Jan 15, 2026</div>
+            <button class="btn-warm w-100 mt-3">Claim Offer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offer 3 -->
+      <div class="col-md-4">
+        <div class="shadow-card position-relative">
+          <div class="bg-amber text-white p-4 position-relative">
+            <div class="offer-discount">20%</div>
+            <i data-lucide="gift" style="width:32px;height:32px;"></i>
+            <h4 class="fw-bold mt-2">Member Exclusive - 20% Extra</h4>
+            <p class="small opacity-75">
+              Members get an additional 20% off on all discounts.
+            </p>
+          </div>
+          <div class="p-4">
+            <small class="text-secondary">Use Code</small>
+            <div class="fw-bold">MEMBER20</div>
+            <small class="text-secondary">Valid Until</small>
+            <div>Ongoing</div>
+            <button class="btn-warm w-100 mt-3">Claim Offer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offer 4 -->
+<div class="col-md-4">
+  <div class="shadow-card position-relative">
+    <div class="bg-corals text-white p-4 position-relative">
+      <div class="offer-discount">30%</div>
+      <i data-lucide="music" style="width:32px;height:32px;"></i>
+      <h4 class="fw-bold mt-2">Festival Beats Sale</h4>
+      <p class="small opacity-75">
+        Flat 30% off on festival music collections and DJ albums.
+      </p>
+    </div>
+    <div class="p-4">
+      <small class="text-secondary">Use Code</small>
+      <div class="fw-bold">BEATS30</div>
+      <small class="text-secondary">Valid Until</small>
+      <div>Feb 28, 2026</div>
+      <button class="btn-warm w-100 mt-3">Claim Offer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Offer 5 -->
+<div class="col-md-4">
+  <div class="shadow-card position-relative">
+    <div class="bg-burgundys text-white p-4 position-relative">
+      <div class="offer-discount">$500</div>
+      <i data-lucide="shopping-bag" style="width:32px;height:32px;"></i>
+      <h4 class="fw-bold mt-2">Flat ₹500 Cashback</h4>
+      <p class="small opacity-75">
+        Get ₹500 cashback on purchases above $3,000.
+      </p>
+    </div>
+    <div class="p-4">
+      <small class="text-secondary">Use Code</small>
+      <div class="fw-bold">CASH500</div>
+      <small class="text-secondary">Valid Until</small>
+      <div>Mar 10, 2026</div>
+      <button class="btn-warm w-100 mt-3">Claim Offer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Offer 6 -->
+<div class="col-md-4">
+  <div class="shadow-card position-relative">
+    <div class="bg-ambers text-white p-4 position-relative">
+      <div class="offer-discount">FREE</div>
+      <i data-lucide="headphones" style="width:32px;height:32px;"></i>
+      <h4 class="fw-bold mt-2">Free Headphones</h4>
+      <p class="small opacity-75">
+        Get free headphones on album purchases above $5,000.
+      </p>
+    </div>
+    <div class="p-4">
+      <small class="text-secondary">Use Code</small>
+      <div class="fw-bold">FREEBASS</div>
+      <small class="text-secondary">Valid Until</small>
+      <div>Limited Time</div>
+      <button class="btn-warm w-100 mt-3">Claim Offer</button>
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container fade-in">
+
+    <div class="d-flex align-items-center gap-2 mb-4">
+      <i data-lucide="trophy" class="text-warning" style="width:28px;height:28px;"></i>
+      <h2 class="fw-bold fs-3 neon-text">Active Contests</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Contest 1 -->
+      <div class="col-md-4">
+        <div class="contest-card">
+          <h4 class="fw-bold">Music Trivia Challenge</h4>
+          <p class="small opacity-75">
+            Test your music knowledge and win prizes.
+          </p>
+
+          <div class="mt-3">
+            <span class="text-info fw-semibold">$10,000 worth prizes</span><br>
+            <small class="opacity-75">Deadline: Dec 20, 2025</small><br>
+            <small class="opacity-50">234 participants</small>
+          </div>
+
+          <button class="btn-hero w-100 mt-3">Participate</button>
+        </div>
+      </div>
+
+      <!-- Contest 2 -->
+      <div class="col-md-4">
+        <div class="contest-card">
+          <h4 class="fw-bold">Sing Along Contest</h4>
+          <p class="small opacity-75">
+            Record yourself singing and win a stage performance!
+          </p>
+
+          <div class="mt-3">
+            <span class="text-info fw-semibold">Live performance + $5,000</span><br>
+            <small class="opacity-75">Deadline: Dec 25, 2025</small><br>
+            <small class="opacity-50">89 participants</small>
+          </div>
+
+          <button class="btn-hero w-100 mt-3">Participate</button>
+        </div>
+      </div>
+
+      <!-- Contest 3 -->
+      <div class="col-md-4">
+        <div class="contest-card">
+          <h4 class="fw-bold">Album Cover Art Competition</h4>
+          <p class="small opacity-75">
+            Design our next album cover!
+          </p>
+
+          <div class="mt-3">
+            <span class="text-info fw-semibold">Featured + $15,000</span><br>
+            <small class="opacity-75">Deadline: Jan 10, 2026</small><br>
+            <small class="opacity-50">156 participants</small>
+          </div>
+
+          <button class="btn-hero w-100 mt-3">Participate</button>
+        </div>
+      </div>
+
+      <!-- Contest 4 -->
+<div class="col-md-4">
+  <div class="contest-card">
+    <h4 class="fw-bold">DJ Remix Battle</h4>
+    <p class="small opacity-75">
+      Create your best remix and compete with top DJs nationwide.
+    </p>
+
+    <div class="mt-3">
+      <span class="text-info fw-semibold">$25,000 + DJ Gear</span><br>
+      <small class="opacity-75">Deadline: Feb 5, 2026</small><br>
+      <small class="opacity-50">312 participants</small>
+    </div>
+
+    <button class="btn-hero w-100 mt-3">Participate</button>
+  </div>
+</div>
+
+<!-- Contest 5 -->
+<div class="col-md-4">
+  <div class="contest-card">
+    <h4 class="fw-bold">Music Photography Contest</h4>
+    <p class="small opacity-75">
+      Capture the soul of live music through your lens.
+    </p>
+
+    <div class="mt-3">
+      <span class="text-info fw-semibold">$12,000 + Feature</span><br>
+      <small class="opacity-75">Deadline: Jan 30, 2026</small><br>
+      <small class="opacity-50">178 participants</small>
+    </div>
+
+    <button class="btn-hero w-100 mt-3">Participate</button>
+  </div>
+</div>
+
+<!-- Contest 6 -->
+<div class="col-md-4">
+  <div class="contest-card">
+    <h4 class="fw-bold">Lyrics Writing Challenge</h4>
+    <p class="small opacity-75">
+      Write original lyrics and get featured in our next release.
+    </p>
+
+    <div class="mt-3">
+      <span class="text-info fw-semibold">$8,000 + Album Credit</span><br>
+      <small class="opacity-75">Deadline: Feb 15, 2026</small><br>
+      <small class="opacity-50">221 participants</small>
+    </div>
+
+    <button class="btn-hero w-100 mt-3">Participate</button>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+      
+  <!-- Footer -->
+    <footer class="bg-dark text-light">
+      <div class="container-fluid px-5 pt-5 pb-4">
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">RhythmX</h5>
+            <p>Your ultimate music hub — concerts, albums, artists & instruments all in one place.</p>
+            <p>Visit us: 123 Music Street, Your City</p>
+            <p>Email: info@rhythmx.com | Phone: +1 234 567 890</p>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="artists.html" class="footer-link">Artists</a></li>
+              <li><a href="album.html" class="footer-link">Albums</a></li>
+              <li><a href="membership.html" class="footer-link">Membership</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+              <li><a href="#" class="footer-link">Live Shows</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Services</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="footer-link">Music Lessons</a></li>
+              <li><a href="#" class="footer-link">Instrument Rentals</a></li>
+              <li><a href="#" class="footer-link">Event Bookings</a></li>
+              <li><a href="#" class="footer-link">Custom Playlists</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Newsletter</h5>
+            <p>Subscribe for the latest music updates, events & offers.</p>
+            <form class="d-flex">
+              <input type="email" class="form-control me-2" placeholder="Email Address">
+              <button class="btn btn-neon" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center">
+          <p>&copy; 1985-2025 RhythmX. All Rights Reserved.</p>
+          <a href="#" class="footer-social me-2"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-twitter fs-4"></i></a>
+          <a href="#" class="footer-social"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+    </footer>
+
+</body>
+
+</html>

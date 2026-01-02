@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delicious Collection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body { background:#f8f9fa; }
+
+.text-gradient {
+  background: linear-gradient(90deg,#ff7a18,#ffb347);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ===== PREMIUM SEARCH BAR ===== */
+.search-box {
+  background:#fff;
+  border-radius:60px;
+  padding:10px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  max-width:780px;
+  margin:auto;
+}
+
+.search-box .form-select {
+  max-width:130px;
+  font-size:0.9rem;
+  border:none;
+  border-right:1px solid #eee;
+  border-radius:50px;
+  padding-left:18px;
+}
+
+.search-box .form-control {
+  border:none;
+  font-size:1rem;
+  padding:14px 22px;
+  border-radius:50px;
+}
+
+.search-box .form-select:focus,
+.search-box .form-control:focus {
+  box-shadow:none;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+  border:none;
+  border-radius:16px;
+  overflow:hidden;
+  background:#fff;
+  transition:.3s;
+}
+.product-card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 18px 35px rgba(0,0,0,.18);
+}
+
+.product-img-wrapper {
+  position:relative;
+  overflow:hidden;
+}
+.product-img {
+  height:220px;
+  width:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+.product-card:hover .product-img { transform:scale(1.08); }
+
+.card-overlay {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.65), transparent);
+  opacity:0;
+  transition:.4s;
+}
+.product-card:hover .card-overlay { opacity:1; }
+
+/* ===== ADD TO CART ===== */
+.add-to-cart {
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,20px);
+  opacity:0;
+  transition:.4s;
+}
+.product-card:hover .add-to-cart {
+  opacity:1;
+  transform:translate(-50%,0);
+}
+.add-to-cart button {
+  background:#ff7a18;
+  border:none;
+  color:#fff;
+  padding:10px 22px;
+  border-radius:30px;
+  font-weight:600;
+}
+.add-to-cart button:hover { background:#ff6200; }
+
+.price {
+  font-size:1.2rem;
+  font-weight:700;
+  color:#ff7a18;
+}
+
+footer {
+  background:#111;
+  color:#bbb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar bg-white shadow-sm sticky-top">
+  <div class="container">
+    <span class="navbar-brand fw-bold fs-4">Tahir's Shop</span>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<section class="py-5 bg-white text-center">
+  <h1 class="fw-bold display-5">
+    Our <span class="text-gradient">Delicious</span> Collection
+  </h1>
+  <p class="text-muted mb-4">Snacks, drinks & premium beverages</p>
+
+  <!-- PREMIUM SEARCH -->
+  <div class="search-box">
+    <div class="input-group align-items-center">
+      <select id="categorySelect" class="form-select">
+        <option value="all">All</option>
+        <option value="snacks">Snacks</option>
+        <option value="drinks">Drinks</option>
+        <option value="coffee">Coffee</option>
+        <option value="juices">Juices</option>
+      </select>
+      <input id="searchInput" class="form-control" placeholder="Search for donuts, coffee, juices...">
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="py-5">
+  <div class="container">
+    <p class="text-center text-muted mb-4" id="resultsCount"></p>
+    <div class="row g-4" id="productGrid"></div>
+  </div>
+</section>
+
+<footer class="py-4 text-center">
+© 2025 Treats Shop
+</footer>
+
+<script>
+const products = [
+  {name:"Chocolate Donut",description:"Rich chocolate donut",category:"snacks",price:3,image:"https://images.unsplash.com/photo-1509440159596-0249088772ff"},
+  {name:"Vanilla Donut",description:"Classic vanilla glaze",category:"snacks",price:3,image:"https://images.unsplash.com/photo-1509440159596-0249088772ff"},
+  {name:"Strawberry Smoothie",description:"Fresh strawberries",category:"drinks",price:5,image:"https://images.unsplash.com/photo-1572490122747-3968b75cc699"},
+  {name:"Latte",description:"Smooth milk latte",category:"coffee",price:4,image:"https://images.unsplash.com/photo-1509042239860-f550ce710b93"},
+  {name:"Orange Juice",description:"Fresh orange juice",category:"juices",price:3,image:"https://images.unsplash.com/photo-1613478223719-2ab802602423"},
+  {name:"Coca Cola",description:"Chilled soft drink",category:"drinks",price:2,image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e"},
+  {name:"Oreo Biscuits",description:"Chocolate cream biscuits",category:"snacks",price:2,image:"https://images.unsplash.com/photo-1584270354949-1d37c4ccce1d"},
+  {name:"Cappuccino",description:"Foamy cappuccino",category:"coffee",price:4,image:"https://images.unsplash.com/photo-1509042239860-f550ce710b93"}
+];
+
+const grid = document.getElementById("productGrid");
+const count = document.getElementById("resultsCount");
+const search = document.getElementById("searchInput");
+const categorySelect = document.getElementById("categorySelect");
+
+function renderProducts(){
+  const searchText = search.value.toLowerCase();
+  const category = categorySelect.value;
+
+  const filtered = products.filter(p =>
+    (category === "all" || p.category === category) &&
+    (p.name.toLowerCase().includes(searchText) ||
+     p.description.toLowerCase().includes(searchText))
+  );
+
+  count.textContent = `Showing ${filtered.length} products`;
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="card product-card h-100">
+        <div class="product-img-wrapper">
+          <img src="${p.image}" class="product-img">
+          <div class="card-overlay"></div>
+          <div class="add-to-cart">
+            <button onclick="alert('${p.name} added to cart!')">🛒 Add to Cart</button>
+          </div>
+        </div>
+        <div class="card-body text-center">
+          <h6 class="fw-semibold">${p.name}</h6>
+          <p class="small text-muted">${p.description}</p>
+          <div class="price">$${p.price}</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+search.addEventListener("input", renderProducts);
+categorySelect.addEventListener("change", renderProducts);
+
+renderProducts();
+</script>
+
+</body>
+</html>
+

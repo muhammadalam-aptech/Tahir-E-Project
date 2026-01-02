@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RhythmX Price List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+
+            background: linear-gradient(to bottom, #101018, #121212);
+            color: #f8f9fa;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.7) !important;
+            backdrop-filter: blur(6px);
+        }
+
+        .nav-link {
+            color: #f8f9fa !important;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #0ff !important;
+            text-shadow: 0 0 8px #0ff;
+        }
+
+        /* ================= BUTTON ================= */
+        .btn-neon {
+            padding: 0.4rem 1rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            border: none;
+            color: #000;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            transition: all 0.3s;
+        }
+
+        .btn-neon:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        /* ================= HERO ================= */
+        .hero {
+            width: 100vw;
+            min-height: 400px;
+            padding: 7rem 1rem 5rem;
+            text-align: center;
+            background: linear-gradient(135deg,
+                    rgba(0, 255, 255, 0.18),
+                    rgba(255, 0, 255, 0.18));
+            margin-left: calc(-50vw + 50%);
+        }
+
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-neon {
+            background: linear-gradient(90deg, #0ff, #f0f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-neon {
+            background: linear-gradient(90deg, #0ff, #f0f);
+            color: #000;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-neon:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn {
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #0ff, #f0f);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .tab-btn:not(.active) {
+            background-color: #121121;
+            color: #b0b0b0;
+            border: 1px solid #0ff;
+        }
+
+        .tab-btn:not(.active):hover {
+            background-color: #0ff;
+            color: #000;
+        }
+
+        .card-neon {
+            background-color: #1a1a2e;
+            border: 1px solid #0ff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+            color: #f8f9fa;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 1rem;
+        }
+
+        thead {
+            background-color: #252535;
+            color: #0ff;
+        }
+
+        tbody tr {
+            background-color: #1c1c28;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #333;
+        }
+
+        tbody tr:hover {
+            background-color: #0ff1;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        th,
+        td {
+            vertical-align: middle !important;
+            padding: 1rem 1.5rem;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        td {
+            color: #e0e0e0;
+        }
+
+        .summary-card {
+            background-color: #1a1a2e;
+            border: 1px solid #0ff;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 0.75rem;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .summary-card p {
+            margin: 0;
+        }
+
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0ff;
+        }
+
+         footer {
+      background-color: #101018;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: #aaa;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff;
+    }
+
+    .footer-social {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+
+            <!-- Logo + Brand with Music Icon -->
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-2 me-4" href="index.html">
+                <i class="bi bi-headphones fs-3 me-2 text-info"></i>
+
+                <span style="background: linear-gradient(90deg,#0ff,#f0f);
+                   -webkit-background-clip:text;
+                   -webkit-text-fill-color:transparent;">
+                    Rhythm Store
+                </span>
+            </a>
+
+            <!-- Toggler -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu"
+                aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navmenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="artists.html">Artists</a>
+                    </li>
+
+                    <!-- Albums Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Albums
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="album.html">Albums</a></li>
+                            <li><a class="dropdown-item" href="books.html">Books&Magazines</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Offers Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Offers
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="offers.html">Current Offers</a></li>
+                            <li><a class="dropdown-item" href="pricelist.html">Price List</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="liveshows.html">Live Shows</a>
+                    </li>
+
+                    <a href="membership.html" class="btn btn-neon btn-sm">
+                        <i class="bi bi-gem me-1"></i> Membership
+                    </a>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="mt-4 mb-3">Price List</h1>
+            <p class="text-muted-foreground text-lg">
+                Discover your favorite albums and books at unbeatable prices!
+            </p>
+        </div>
+    </section>
+
+    <main class="container py-5">
+        <!-- Tabs -->
+        <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+            <button class="btn tab-btn active" id="albumsTab" onclick="showTab('albums')">Albums</button>
+            <button class="btn tab-btn" id="booksTab" onclick="showTab('books')">Books & Magazines</button>
+        </div>
+
+        <!-- Albums Table -->
+        <div class="card-neon" id="albumsTable">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Artist</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Year</th>
+                        <th class="text-end">Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Abbey Road</td>
+                        <td>The Beatles</td>
+                        <td>Vinyl</td>
+                        <td>Rock</td>
+                        <td>1969</td>
+                        <td class="text-end">$39.99</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Thriller</td>
+                        <td>Michael Jackson</td>
+                        <td>CD</td>
+                        <td>Pop</td>
+                        <td>1982</td>
+                        <td class="text-end">$29.99</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Back in Black</td>
+                        <td>AC/DC</td>
+                        <td>Vinyl</td>
+                        <td>Rock</td>
+                        <td>1980</td>
+                        <td class="text-end">$34.99</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>1989</td>
+                        <td>Taylor Swift</td>
+                        <td>CD</td>
+                        <td>Pop</td>
+                        <td>2014</td>
+                        <td class="text-end">$19.99</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Hotel California</td>
+                        <td>Eagles</td>
+                        <td>Vinyl</td>
+                        <td>Rock</td>
+                        <td>1976</td>
+                        <td class="text-end">$44.99</td>
+                    <tr>
+                        <td>6</td>
+                        <td>Rumours</td>
+                        <td>Fleetwood Mac</td>
+                        <td>Vinyl</td>
+                        <td>Rock</td>
+                        <td>1977</td>
+                        <td class="text-end">$37.99</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Born to Run</td>
+                        <td>Bruce Springsteen</td>
+                        <td>CD</td>
+                        <td>Rock</td>
+                        <td>1975</td>
+                        <td class="text-end">$22.99</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Like a Virgin</td>
+                        <td>Madonna</td>
+                        <td>CD</td>
+                        <td>Pop</td>
+                        <td>1984</td>
+                        <td class="text-end">$24.99</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Dark Side of the Moon</td>
+                        <td>Pink Floyd</td>
+                        <td>Vinyl</td>
+                        <td>Rock</td>
+                        <td>1973</td>
+                        <td class="text-end">$42.99</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Fearless</td>
+                        <td>Taylor Swift</td>
+                        <td>CD</td>
+                        <td>Country</td>
+                        <td>2008</td>
+                        <td class="text-end">$21.99</td>
+                    </tr>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Books Table -->
+        <div class="card-neon d-none" id="booksTable">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>Year</th>
+                        <th class="text-end">Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>The Subtle Art of Not Giving</td>
+                        <td>Mark Manson</td>
+                        <td>Paperback</td>
+                        <td>Books</td>
+                        <td>2016</td>
+                        <td class="text-end">$14.99</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>To Kill a Mockingbird</td>
+                        <td>Harper Lee</td>
+                        <td>Hardcover</td>
+                        <td>Books</td>
+                        <td>1960</td>
+                        <td class="text-end">$14.99</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>National Geographic: July 2023</td>
+                        <td>Various</td>
+                        <td>Magazine</td>
+                        <td>Magazines</td>
+                        <td>2023</td>
+                        <td class="text-end">$5.99</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>1984</td>
+                        <td>George Orwell</td>
+                        <td>Paperback</td>
+                        <td>Magazines</td>
+                        <td>1949</td>
+                        <td class="text-end">$12.99</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>A Brief History of Humankind</td>
+                        <td>Yuval Noah Harari</td>
+                        <td>Hardcover</td>
+                        <td>Books</td>
+                        <td>2011</td>
+                        <td class="text-end">$18.99</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Vogue: March 2025</td>
+                        <td>Various</td>
+                        <td>Magazine</td>
+                        <td>Magazines</td>
+                        <td>2025</td>
+                        <td class="text-end">$8.49</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>The Alchemist</td>
+                        <td>Paulo Coelho</td>
+                        <td>Paperback</td>
+                        <td>Books</td>
+                        <td>1988</td>
+                        <td class="text-end">$13.49</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-3 mt-4">
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <p>Total Items</p>
+                    <p class="value" id="totalItems">5</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <p>Lowest Price</p>
+                    <p class="value" id="lowestPrice">$19.99</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <p>Highest Price</p>
+                    <p class="value" id="highestPrice">$44.99</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+        
+  <!-- Footer -->
+    <footer class="bg-dark text-light">
+      <div class="container-fluid px-5 pt-5 pb-4">
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">RhythmX</h5>
+            <p>Your ultimate music hub — concerts, albums, artists & instruments all in one place.</p>
+            <p>Visit us: 123 Music Street, Your City</p>
+            <p>Email: info@rhythmx.com | Phone: +1 234 567 890</p>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="artists.html" class="footer-link">Artists</a></li>
+              <li><a href="album.html" class="footer-link">Albums</a></li>
+              <li><a href="membership.html" class="footer-link">Membership</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+              <li><a href="#" class="footer-link">Live Shows</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Services</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="footer-link">Music Lessons</a></li>
+              <li><a href="#" class="footer-link">Instrument Rentals</a></li>
+              <li><a href="#" class="footer-link">Event Bookings</a></li>
+              <li><a href="#" class="footer-link">Custom Playlists</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Newsletter</h5>
+            <p>Subscribe for the latest music updates, events & offers.</p>
+            <form class="d-flex">
+              <input type="email" class="form-control me-2" placeholder="Email Address">
+              <button class="btn btn-neon" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center">
+          <p>&copy; 1985-2025 RhythmX. All Rights Reserved.</p>
+          <a href="#" class="footer-social me-2"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-twitter fs-4"></i></a>
+          <a href="#" class="footer-social"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+    </footer>
+
+
+    <script>
+        const albumsTable = document.getElementById('albumsTable');
+        const booksTable = document.getElementById('booksTable');
+
+        function showTab(tab) {
+            if (tab === 'albums') {
+                albumsTable.classList.remove('d-none');
+                booksTable.classList.add('d-none');
+                document.getElementById('albumsTab').classList.add('active');
+                document.getElementById('booksTab').classList.remove('active');
+            } else {
+                booksTable.classList.remove('d-none');
+                albumsTable.classList.add('d-none');
+                document.getElementById('booksTab').classList.add('active');
+                document.getElementById('albumsTab').classList.remove('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

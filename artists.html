@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RhythmX - Music Artists</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body {
+
+      background: linear-gradient(to bottom, #101018, #121212);
+      color: #f8f9fa;
+    }
+
+    a {
+      text-decoration: none;
+
+      
+    }
+
+    /* Navbar */
+     .navbar {
+      background: rgba(0, 0, 0, 0.7) !important;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-link {
+      color: #f8f9fa !important;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #0ff !important;
+      text-shadow: 0 0 8px #0ff;
+    }
+
+    .btn-neon {
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: none;
+  color: #000;
+  background: linear-gradient(90deg, #0ff, #f0f);
+  transition: all 0.3s;
+}
+.btn-neon:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+   
+
+    /* Hero Section Styles */
+    .hero-section {
+      position: relative;
+      height: 700px;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      /* Dark overlay to make text readable */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-section h1 {
+      font-weight: 700;
+      background: linear-gradient(90deg, #0ff, #f0f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 3rem;
+    }
+
+    .hero-section p {
+      text-shadow: 0 0 10px #0ff, 0 0 20px #ff00ff;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 1rem;
+      padding: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+    }
+
+    .track-card audio {
+      width: 100%;
+      margin-top: 0.2rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #aaa;
+    }
+
+    .track-list {
+      width: 100%;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .track {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid #ccc;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .track:hover {
+      background-color: #f0f0f0;
+    }
+
+    .track-number {
+      width: 30px;
+    }
+
+    .track-title {
+      flex: 1;
+      padding-left: 10px;
+    }
+
+    .play-btn {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    track audio {
+      color: black;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(0, 123, 255, 0.5);
+      }
+
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 10px rgba(88, 37, 242, 0.7);
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(7, 148, 230, 0.5);
+      }
+    }
+
+    .btn-pulse {
+      animation: pulse 1s infinite;
+    }
+
+    /* Modal Background */
+    .modal-content {
+      background-color: #121212;
+      color: #fff;
+      border-radius: 12px;
+    }
+
+    /* Artist Image */
+    #modalArtistImg {
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 2px solid #1d7db9;
+      /* Spotify green border */
+    }
+
+    /* Artist Name */
+    #modalArtistName {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    /* Track List Container */
+    #modalTrackList {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* Track Item */
+    #modalTrackList div {
+      background-color: #181818;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      padding: 10px 15px;
+      transition: background-color 0.3s, transform 0.2s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Hover Effect */
+    #modalTrackList div:hover {
+      background-color: #282828;
+      transform: translateY(-2px);
+    }
+
+    /* Play Button */
+    #modalTrackList button {
+      color: #1db6b9;
+      border-color: #1db4b9;
+      transition: all 0.2s;
+    }
+
+    #modalTrackList button:hover {
+      background-color: #1db992;
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* Pulse Animation for Playing Track */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(29, 185, 84, 0.5);
+      }
+
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 10px rgba(29, 185, 84, 0.7);
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(29, 185, 84, 0.5);
+      }
+    }
+
+    .btn-pulse {
+      animation: pulse 1s infinite;
+    }
+
+    /* Scrollbar for Track List */
+    #modalTrackList::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #modalTrackList::-webkit-scrollbar-thumb {
+      background-color: #1db954;
+      border-radius: 3px;
+    }
+
+    .btn-neon {
+      padding: 0.4rem 1rem;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      border: none;
+      color: #000;
+      background: linear-gradient(90deg, #0ff, #f0f);
+      transition: all 0.3s;
+    }
+
+    .btn-neon:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+   
+    footer {
+      background-color: #101018;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: #aaa;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+
+    .footer-social {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+
+      <!-- Logo + Brand with Music Icon -->
+      <a class="navbar-brand d-flex align-items-center fw-bold fs-2 me-4" href="index.html">
+        <i class="bi bi-headphones fs-3 me-2 text-info"></i>
+
+        <span style="background: linear-gradient(90deg,#0ff,#f0f);
+                   -webkit-background-clip:text;
+                   -webkit-text-fill-color:transparent;">
+          Rhythm Store
+        </span>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu"
+        aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="artists.html">Artists</a>
+          </li>
+
+          <!-- Albums Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Albums
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="album.html"> Albums</a></li>
+              <li><a class="dropdown-item" href="books.html">Books&Magazines</a></li>
+            </ul>
+          </li>
+
+          <!-- Offers Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Offers
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="offers.html">Current Offers</a></li>
+              <li><a class="dropdown-item" href="pricelist.html">Price List</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="liveshows.html">Live Shows</a>
+          </li>
+
+          <a href="membership.html" class="btn btn-neon btn-sm">
+            <i class="bi bi-gem me-1"></i> Membership
+          </a>
+
+
+       
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="hero-section position-relative overflow-hidden">
+    <video autoplay muted loop class="hero-video">
+      <source src="concerttwo.mp4" type="video/mp4"> <!-- concerttwo.mp4 -->
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="overlay">
+      <div class="container text-center text-white">
+        <h1 class="display-3 fw-bold mb-4">Welcome to RhythmX</h1>
+        <p class="lead mb-4">The ultimate music experience for all genres.</p>
+        <a href="#albums-section" class="btn btn-neon btn-lg">Explore Free Music</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="container mb-5">
+    <h2 class="mb-4 text-center" style="background: linear-gradient(90deg,#0ff,#f0f);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+           font-weight: 600;
+           text-shadow:
+               0 0 0px #0ff,
+               0 0 1px #0ff,
+               0 0 0px #0ff,
+               0 0 10px #0ff,
+               0 0 30px #0ff;
+           padding: 40px;
+           font-size: 60px; font-weight: bold;">
+      Bollywood Artists
+    </h2>
+    <div class="row g-4" id="bollywood-grid"></div>
+  </section>
+
+
+  <section class="container mb-5">
+    <h2 class="mb-4 text-center" style="background: linear-gradient(90deg,#0ff,#f0f);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+           font-weight: 600;
+           text-shadow:
+               0 0 0px #0ff,
+               0 0 1px #0ff,
+               0 0 0px #0ff,
+               0 0 10px #0ff,
+               0 0 30px #0ff;
+           padding: 40px;
+           font-weight: bold; font-size: 60px;">
+      Hollywood Artists
+    </h2>
+    <div class="row g-4" id="hollywood-grid"></div>
+  </section>
+
+
+  <div class="modal fade" id="playlistModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-card p-3">
+        <div class="modal-header border-0 d-flex align-items-center gap-3">
+          <img id="modalArtistImg" src="" alt="Artist"
+            style="width:70px;height:70px;border-radius:10px;object-fit:cover;">
+          <h4 id="modalArtistName" class="mb-0"></h4>
+          <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modalTrackList" class="list-group"></div>
+        </div>
+        <div class="modal-footer border-0 d-flex gap-2">
+          <button id="prevBtn" class="btn btn-outline-info btn-sm">Prev</button>
+          <button id="playBtn" class="btn btn-outline-info btn-sm">Play/Pause</button>
+          <button id="nextBtn" class="btn btn-outline-info btn-sm">Next</button>
+          <audio id="modalAudio" controls style="width:70%;"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- Footer -->
+    <footer class="bg-dark text-light">
+      <div class="container-fluid px-5 pt-5 pb-4">
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">RhythmX</h5>
+            <p>Your ultimate music hub — concerts, albums, artists & instruments all in one place.</p>
+            <p>Visit us: 123 Music Street, Your City</p>
+            <p>Email: info@rhythmx.com | Phone: +1 234 567 890</p>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="artists.html" class="footer-link">Artists</a></li>
+              <li><a href="album.html" class="footer-link">Albums</a></li>
+              <li><a href="membership.html" class="footer-link">Membership</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+              <li><a href="#" class="footer-link">Live Shows</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Services</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="footer-link">Music Lessons</a></li>
+              <li><a href="#" class="footer-link">Instrument Rentals</a></li>
+              <li><a href="#" class="footer-link">Event Bookings</a></li>
+              <li><a href="#" class="footer-link">Custom Playlists</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Newsletter</h5>
+            <p>Subscribe for the latest music updates, events & offers.</p>
+            <form class="d-flex">
+              <input type="email" class="form-control me-2" placeholder="Email Address">
+              <button class="btn btn-neon" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center">
+          <p>&copy; 1985-2025 RhythmX. All Rights Reserved.</p>
+          <a href="#" class="footer-social me-2"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-twitter fs-4"></i></a>
+          <a href="#" class="footer-social"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+    </footer>
+
+
+
+  
+  <div class="modal fade" id="playlistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-4">
+        <img id="modalArtistImg" src="" alt="Artist">
+        <h3 id="modalArtistName"></h3>
+        <div id="modalTrackList" class="mt-3"></div>
+        <audio id="modalAudio" controls class="mt-3 w-100"></audio>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+
+    const bollywoodArtists = [
+
+      {
+        name: "Tulsi Kumar",
+        genre: "Bollywood • Pop",
+        img: "tulsikumar.jpg",
+        about: "Tulsi Kumar is known for her melodious voice in Bollywood.",
+        topTracks: [
+          { name: "Tera Ban Jaunga", audio: "terabanjaonga.mp3" },
+          { name: "Soch Na Sake", audio: "sochnasake.mp3" },
+          { name: "Dil Mein Ho Tum", audio: "dilmeinhotum.mp3" },
+          { name: "Tum Jo Aaye", audio: "tumjoaye.mp3" },
+          { name: "Main Hoon Hero Tera", audio: "maihuterahero.mp3" },
+          { name: "O Saki Saki", audio: "oosakisaki.mp3" },
+          { name: "Tera Yaar Hoon Main", audio: "teryaarhoonmain.mp3" },
+          { name: "Jeene Laga Hoon", audio: "jeenelagahoon.mp3" },
+          { name: "Hum Mar Jaenge", audio: "hummarjaenge.mp3" },
+          { name: "Meri Aashiqui", audio: "meriashiqui.mp3" }
+        ]
+      },
+      {
+        name: "Palak Muchhal",
+        genre: "Bollywood • Melody",
+        img: "palak.jpg",
+        about: "Palak Muchhal is known for her soulful romantic songs.",
+        topTracks: [
+          { name: "Chahun Main Ya Naa", audio: "chahunmainyaan.mp3" },
+          { name: "Jeene Laga Hoon", audio: "jeenelagahoon.mp3" },
+          { name: "Saansein", audio: "saanseins.mp3" },
+          { name: "Do Dil Mil Rahe Hain", audio: "dodilmilrahehain.mp3" },
+          { name: "Tum Hi Ho Bandhu", audio: "tumhyhobandhu.mp3" },
+          { name: "Dil Dhadakne Do", audio: "dildhadaknedo.mp3" },
+          { name: "Tera Hone Laga Hoon", audio: "terahonelagahoon.mp3" },
+          { name: "Ik Mulaqat", audio: "ikmulaqat.mp3" },
+          { name: "Kaun Tujhe", audio: "kauntujhe.mp3" },
+          { name: "Sanam Teri Kasam", audio: "sanamterikasam.mp3" }
+        ]
+      },
+      {
+        name: "Neeti Mohan",
+        genre: "Bollywood • Pop",
+        img: "neetimohan.jpg",
+        about: "Neeti Mohan is recognized for her energetic Bollywood hits.",
+        topTracks: [
+          { name: "Jiya Re", audio: "jiyare.mp3" },
+          { name: "Munni Badnaam Hui", audio: "munnibadnaam.mp3" },
+          { name: "Ishq Wala Love", audio: "ishqwalla.mp3" },
+          { name: "Bad Boy", audio: "badboy.mp3" },
+          { name: "Dheere Dheere Se", audio: "dheeredheere.mp3" },
+          { name: "Naina", audio: "naina.mp3" },
+          { name: "Galla Goodiyan", audio: "gallan.mp3" },
+          { name: "Kanha", audio: "kanha.mp3" },
+          { name: "Saadi Galli Aaja", audio: "saadigalli.mp3" },
+          { name: "Bar Bar Dekho", audio: "barbar.mp3" }
+        ]
+      },
+      {
+        name: "Mohit Chauhan",
+        genre: "Bollywood • Romantic",
+        img: "mohinchauhan.jpg",
+        about: "Mohit Chauhan is known for his soulful, romantic tracks in Bollywood.",
+        topTracks: [
+          { name: "Tum Se Hi", audio: "tumsehi.mp3" },
+          { name: "Pehli Nazar Mein", audio: "pehlinazarmai.mp3" },
+          { name: "Ye Dooriyan", audio: "dooriyan.mp3" },
+          { name: "Masakali", audio: "masakali.mp3" },
+          { name: "Matargashti", audio: "matargashti.mp3" },
+          { name: "Saadda Haq", audio: "saaddahaq.mp3" },
+          { name: "Khoon Chala", audio: "khoonchala.mp3" },
+          { name: "Jo Bhi Main", audio: "jobhimain.mp3" },
+          { name: "Pee Loon", audio: "peelu.mp3" },
+          { name: "Tune Jo Na Kaha", audio: "tune.mp3" }
+        ]
+      },
+      {
+        name: "Sunidhi Chauhan",
+        genre: "Bollywood • Pop",
+        img: "sunidhichauhan.jpg",
+        about: "Sunidhi Chauhan is a versatile Bollywood singer known for powerful vocals.",
+        topTracks: [
+          { name: "Sheila Ki Jawani", audio: "sheila.mp3" },
+          { name: "Kamli", audio: "kamli.mp3" },
+          { name: "Desi Girl", audio: "desigirl.mp3" },
+          { name: "Dance Pe Chance", audio: "chancepedance.mp3" },
+          { name: "Beedi", audio: "beedi.mp3" },
+          { name: "Chor Bazari", audio: "chorbazari.mp3" },
+          { name: "Aaja Nachle", audio: "ajanachle.mp3" },
+          { name: "Crazy Kiya Re", audio: "crazykiyare.mp3" },
+          { name: "Navrai Majhi", audio: "navrai.mp3" },
+          { name: "Sultan Anthem", audio: "sultan.mp3" }
+        ]
+      },
+      {
+        name: "Ankit Tiwari",
+        genre: "Bollywood • Romantic",
+        img: "ankittiwari.jpg",
+        about: "Ankit Tiwari is known for soulful romantic hits in Bollywood.",
+        topTracks: [
+          { name: "Sunn Raha Hai", audio: "sunrahahai.mp3" },
+          { name: "Galliyan", audio: "galliyan.mp3" },
+          { name: "Dil Darbadar", audio: "dildarbadar.mp3" },
+          { name: "Teri Meri", audio: "terimerikahani.mp3" },
+          { name: "Agar Tu Hota", audio: "agar.mp3" },
+          { name: "Dil Cheez Tujhe Dedi", audio: "dil.mp3" },
+          { name: "Muhobat Bula Rhi Hai", audio: "muhabat.mp3" },
+          { name: "Tum Hardafa Ho", audio: "tum.mp3" },
+          { name: "Shaamat", audio: "shamat.mp3" },
+          { name: "Sanam Teri Kasam", audio: "sanam.mp3" }
+        ]
+      },
+      {
+        name: "Sonu Nigam",
+        genre: "Playback / Bollywood",
+        img: "sonunigam.jpg",
+        about: "Indian playback singer known for his versatile voice across Bollywood,devotional music.",
+        topTracks: [
+          { name: "Kal Ho Naa Ho", audio: "kal.mp3" },
+          { name: "Abhi Mujh Mein Kahin", audio: "abhi.mp3" },
+          { name: "Main Agar Kahoon", audio: "maiagar.mp3" },
+          { name: "Suraj Hua Maddham", audio: "suraj.mp3" },
+          { name: "Do Pal", audio: "dopal.mp3" },
+          { name: "Saathiya (Title Track)", audio: "saathiya.mp3" },
+          { name: "Sandese Aate Hain", audio: "sandes.mp3" },
+          { name: "Tanhayee", audio: "tanha.mp3" },
+          { name: "Yeh Dil Deewana", audio: "yeh.mp3" },
+          { name: "Dil Diyan Gallan (Unplugged Version)", audio: "dildia.mp3" }
+        ]
+      },
+
+      {
+        name: "Rochak Kohli",
+        genre: "Bollywood • Composer",
+        img: "rochakkohli.jpg",
+        about: "Rochak Kohli is a composer and singer known for modern Bollywood hits.",
+        topTracks: [
+          { name: "Tera Ban Jaunga", audio: "terabanjaonga.mp3" },
+          { name: "Suroor", audio: "suroor.mp3" },
+          { name: "Nachan Nu Jee Karda", audio: "nachan.mp3" },
+          { name: "Veham", audio: "veham.mp3" },
+          { name: "Karen Kiya", audio: "kar.mp3" },
+          { name: "Tera Yaar Hoon Main", audio: "terayaar.mp3" },
+          { name: "Yeh Saari Baat ", audio: "yehsaaribat.mp3" },
+          { name: "Bewafa Tera Masoom Chehra", audio: "bewafa.mp3" },
+          { name: "Meri Aashiqui ", audio: "one.mp3" },
+          { name: "Mast Nazron Se", audio: "mast.mp3" }
+        ]
+      },
+      {
+        name: "Asees Kaur",
+        genre: "Bollywood • Pop",
+        img: "asees.jpg",
+        about: "Asees Kaur is a versatile singer in Bollywood known for melodic songs.",
+        topTracks: [
+          { name: "Ve Maahi", audio: "vemaahi.mp3" },
+          { name: "Raatan Lambiyan", audio: "raatan.mp3" },
+          { name: "Tum To Sirf", audio: "tumtusirf.mp3" },
+          { name: "Makhna", audio: "makhna.mp3" },
+          { name: "Chogada ", audio: "chogada.mp3" },
+          { name: "Teri Baaton Mein Aisa Uljha Jiya", audio: "teribaton.mp3" },
+          { name: "Ve Kamleya", audio: "ve.mp3" },
+          { name: "Tere Bin ", audio: "terebin.mp3" },
+          { name: " Nai Lagda", audio: "nailagda.mp3" },
+          { name: "Tu Mile Dil Khile", audio: "tummile.mp3" }
+        ]
+      },
+      {
+        name: "Arijit Singh (New Era)",
+        genre: "Bollywood • Romantic",
+        img: "arijitsingh.jpg",
+        about: "Arijit Singh’s new era hits and fresh compositions.",
+        topTracks: [
+          { name: "Kesariya", audio: "kesariya.mp3" },
+          { name: "Apna Bana Le", audio: "apnabanale.mp3" },
+          { name: "Shayad", audio: "shayad.mp3" },
+          { name: "Oonchi Oonchi Deewarein", audio: "onchionchi.mp3" },
+          { name: "Uska Hi Banana", audio: "uskahybanana.mp3" },
+          { name: "Raanjhana", audio: "ranjha.mp3" },
+          { name: "Tujhe Kitna Chahne Lage", audio: "tujhekitna.mp3" },
+          { name: "Humdard", audio: "humdard.mp3" },
+          { name: "Agar Tum Sath Ho", audio: "agartumsathho.mp3" },
+          { name: "Phir Bhi Tumko Chahunga", audio: "maiphirbhi.mp3" }
+        ]
+      },
+      {
+        name: "Atif Aslam",
+        genre: "Bollywood • Pop • Pakistani Pop",
+        img: "atifaslam.jpg",
+        about: "Atif Aslam is a Pakistani playback singer known for his soulful voice.",
+        topTracks: [
+          { name: "Woh Lamhe", audio: "wohlamhe.mp3" },
+          { name: "Tera Hone Laga Hoon", audio: "terahonelaga.mp3" },
+          { name: "Jeena Jeena", audio: "jeenajeena.mp3" },
+          { name: "Dil Diyan Gallan", audio: "dildiyagallan.mp3" },
+          { name: "Pehli Nazar Mein", audio: "pehlinazar.mp3" },
+          { name: "Aadat", audio: "aadat.mp3" },
+          { name: "Tu Jaane Na", audio: "tujaanena.mp3" },
+          { name: "O Saathi", audio: "osaathi.mp3" },
+          { name: "Tajdar-e-Haram", audio: "tajdareharam.mp3" },
+          { name: "Tere Sang Yaara", audio: "teresangyaara.mp3" }
+        ]
+      },
+      {
+        name: "Anuv Jain",
+        genre: "Bollywood • Indie",
+        img: "anuvjain.jpg",
+        about: "Anuv Jain is known for soulful indie‑pop tracks with heartfelt lyrics.",
+        topTracks: [
+          { name: "Baarishein", audio: "baarishein.mp3" },
+          { name: "Jo Tum Mere Ho", audio: "jotummereho.mp3" },
+          { name: "Alag Aasmaan", audio: "alagaasman.mp3" },
+          { name: "Arz Kiya Hai", audio: "arz.mp3" },
+          { name: "Husn", audio: "husn.mp3" },
+          { name: "Riha", audio: "riha.mp3" },
+          { name: "Gul", audio: "gul.mp3" },
+          { name: "Maazak", audio: "mazak.mp3" },
+          { name: "Maula", audio: "maula.mp3" },
+          { name: "Mishri", audio: "mishri.mp3" }
+        ]
+      },
+      {
+        name: "Hassan Raheem",
+        genre: "Bollywood • Indie/R&B",
+        img: "hassanraheem.jpg",
+        about: "Hassan Raheem is a genre-blending Pakistani artist known for his smooth vocals and laid-back, modern sound.",
+        topTracks: [
+          { name: "Wishes", audio: "wishes.mp3" },
+          { name: " Aisay Kaisay", audio: "aisekaise.mp3" },
+          { name: "Peechay Hutt", audio: "peche.mp3" },
+          { name: "Turri Jandi", audio: "turri.mp3" },
+          { name: "Maand", audio: "mand.mp3" },
+          { name: "Falt Piyar", audio: "faltu.mp3" },
+          { name: "Joona", audio: "jona.mp3" },
+          { name: "You", audio: "you.mp3" },
+          { name: "Wife You", audio: "wife.mp3" },
+          { name: "Mehrbaan", audio: "mehar.mp3" }
+        ]
+      },
+      {
+        name: "Kaavish",
+        genre: "Indie • Alternative • Coke Studio",
+        img: "kaavish.jpg",
+        about: "Kaavish is a Pakistani indie band known for soulful compositions and the critically acclaimed album 'Gunkali'.",
+        topTracks: [
+          { name: "Faasle", audio: "faasle.mp3" },
+          { name: "Moray Sayyaan (Coke Studio Season 4)", audio: "moraysayyan.mp3" },
+          { name: "Bachpan", audio: "bachpan.mp3" },
+          { name: "Tere Pyaar Mein", audio: "terepiyarmein.mp3" },
+          { name: "Chori Chori", audio: "chorichori.mp3" },
+          { name: "Choti Khushiyaan", audio: "choti.mp3" },
+          { name: "Dekho", audio: "dekho.mp3" },
+          { name: "Nindiyan Re", audio: "nindi.mp3" },
+          { name: "Kya Hamein Pata Hai", audio: "kyahameinpatahai.mp3" },
+          { name: "Chaand Taaray", audio: "chaand.mp3" }
+        ]
+      },
+
+      {
+        name: "Talwinder",
+        genre: "Bollywood • Pop/Indie",
+        img: "talwinder.jpg",
+        about: "Talwinder is a dedicated and inspiring individual known for their positive spirit and determination.",
+        topTracks: [
+          { name: "Pyaar Da Rang", audio: "pyaardarang.mp3" },
+          { name: "Dil Te", audio: "dilte.mp3" },
+          { name: "Sajna Ve", audio: "sajnave.mp3" },
+          { name: "Wishes", audio: "wishes.mp3" },
+          { name: "Tere Naal", audio: "terenaal.mp3" },
+          { name: "Haseen", audio: "haseen.mp3" },
+          { name: "Gallan Teriyan", audio: "gallanteriya.mp3" },
+          { name: "Kaamo Ji", audio: "kammo.mp3" },
+          { name: "Nasha", audio: "nasha.mp3" },
+          { name: "Dhundhala", audio: "dhund.mp3" }
+        ]
+      },
+      {
+        name: "Jasleen Royal",
+        genre: "Bollywood • Indie/Pop",
+        img: "jasleenroyal.jpg",
+        about: "Jasleen Royal is an Indian singer-composer known for her soft vocals and heartfelt indie-pop melodies.",
+        topTracks: [
+          { name: "Ranjha (Shershaah)", audio: "ranjhatwo.mp3" },
+          { name: "Din Shagna Da", audio: "din.mp3" },
+          { name: "Sang Rahiyo", audio: "sangrahiyo.mp3" },
+          { name: "Nachde Ne Saare (Baar Baar Dekho)", audio: "nachdenesare.mp3" },
+          { name: "Laaj Sharam (Single)", audio: "laajsharam.mp3" },
+          { name: "Heeriye", audio: "hero.mp3" },
+          { name: "Kho Gaye Hum Kahan (Baar Baar Dekho)", audio: "khogayehumkahan.mp3" },
+          { name: "Badla Badla", audio: "badal.mp3" },
+          { name: "Jahaan Tu Chala (Single)", audio: "jahaantuchala.mp3" },
+          { name: "Thunai Varuven", audio: "thuna.mp3" }
+        ]
+      },
+
+
+      {
+        name: "Shreya Ghoshal",
+        genre: "Bollywood • Melody",
+        img: "shreyaghoshal.jpg",
+        about: "Shreya Ghoshal is a celebrated Indian playback singer known for her soulful voice across genres.",
+        topTracks: [
+          { name: "Sun Raha Hai", audio: "sunrahahai.mp3" },
+          { name: "Teri Ore", audio: "teriore.mp3" },
+          { name: "Deewani Mastani", audio: "deewanimastani.mp3" },
+          { name: "Nagada Sang Dhol", audio: "nagadasangdhol.mp3" },
+          { name: "Barso Re", audio: "barsore.mp3" },
+          { name: "Manwa Laage", audio: "manwalaage.mp3" },
+          { name: "Saans", audio: "saans.mp3" },
+          { name: "Ghoomar", audio: "ghoomar.mp3" },
+          { name: "Agar Tum Mil Jao", audio: "agartummiljao.mp3" },
+          { name: "Chikni Chameli", audio: "chiknichameli.mp3" }
+        ]
+      },
+      {
+        name: "Ali Zafar",
+        genre: "Pakistani • Pop / Rock",
+        img: "aliafar.jpg",
+        about: "Ali Zafar is a Pakistani singer‑songwriter performer known for his pop‑rock hits and energetic style.",
+        topTracks: [
+          { name: "Channo", audio: "channo.mp3" },
+          { name: "Dekha", audio: "dekha.mp3" },
+          { name: "Sun Re Sajania", audio: "sunresajania.mp3" },
+          { name: "Rockstar", audio: "rockstar.mp3" },
+          { name: "Dastan-e-Ishq", audio: "dastaneishq.mp3" },
+          { name: "Jhoom", audio: "jhoom.mp3" },
+          { name: "Sohni", audio: "sohni.mp3" },
+          { name: "Madhubala", audio: "madhubala.mp3" },
+          { name: "Sab Aakhain", audio: "sabaakhain.mp3" },
+          { name: "Yaariyan", audio: "yaariyan.mp3" }
+        ]
+      },
+      {
+        name: "Abida Parveen",
+        genre: "Pakistani • Sufi / Classical",
+        img: "abidaparveen.jpg",
+        about: "Abida Parveen is a legendary Pakistani Sufi singer known for her powerful soulful and devotional music.",
+        topTracks: [
+          { name: "Tere Ishq Nachaya", audio: "tereishqnachaya.mp3" },
+          { name: "Yaar Ko Humne", audio: "yaarkohumne.mp3" },
+          { name: "Bulleh Shah", audio: "bullehshah.mp3" },
+          { name: "Man Kunto Maula", audio: "mankuntomaula.mp3" },
+          { name: "Dum Mast Qalandar", audio: "dummastqalandar.mp3" },
+          { name: "Main Satnam Wahi Gaun", audio: "mainsatnam.mp3" },
+          { name: "Jhun Jhun Pataakiyan", audio: "jhunjhunpataakiyan.mp3" },
+          { name: "Nazar Ke Samne", audio: "nazarkesamne.mp3" },
+          { name: "Mein To Piyaar", audio: "meintopiyaar.mp3" },
+          { name: "Taare Sajde", audio: "taaresajde.mp3" }
+        ]
+      },
+      {
+        name: "Ali Sethi",
+        genre: "Pakistani • Indie / Classical / Sufi",
+        img: "ali.jpg",
+        about: "Ali Sethi is a contemporary Pakistani singer, known with his work in Coke Studio and fusion music.",
+        topTracks: [
+          { name: "Chan Kithan", audio: "chankithan.mp3" },
+          { name: "Pasoori", audio: "pasoori.mp3" },
+          { name: "Ranjish Hi Sahi", audio: "ranjishhisahi.mp3" },
+          { name: "Dil Lagaayein", audio: "dillagaayein.mp3" },
+          { name: "Rooh", audio: "rooh.mp3" },
+          { name: "Mahiwal", audio: "mahiwal.mp3" },
+          { name: "Khabar‑e‑Taza", audio: "khabaretaza.mp3" },
+          { name: "Chandni Raat", audio: "chandnirat.mp3" },
+          { name: "Naina", audio: "naina.mp3" },
+          { name: "Dil Ka Mizaaj", audio: "dilkamizaaj.mp3" }
+        ]
+      }
+
+    ];
+
+
+
+    const artists = [
+      {
+        name: "Taylor Swift",
+        genre: "Pop",
+        img: "taylor.jpg",
+        about: "Taylor Swift is an American singer-songwriter known for her storytelling and chart-topping hits..",
+        topTracks: [
+          { name: "Anti-Hero", audio: "antihero.mp3" },
+          { name: "Blank Space", audio: "blankspace.mp3" },
+          { name: "Love Story", audio: "lovestory.mp3" },
+          { name: "Shake It Off", audio: "shakeitoff.mp3" },
+          { name: "You Belong With Me", audio: "youbelongwithme.mp3" },
+          { name: "Cardigan", audio: "cardigan.mp3" },
+          { name: "Willow", audio: "willow.mp3" },
+          { name: "All Too Well", audio: "alltowell.mp3" },
+          { name: "Delicate", audio: "delicate.mp3" },
+          { name: "Fearless", audio: "fearless.mp3" }
+        ]
+      },
+      {
+        name: "Ed Sheeran",
+        genre: "Pop",
+        img: "edshereen.webp",
+        about: "Ed Sheeran is an English singer-songwriter known for his melodic pop hits and heartfelt lyrics..",
+        topTracks: [
+          { name: "Shape of You", audio: "shape of you.mp3" },
+          { name: "Perfect", audio: "perfect.mp3" },
+          { name: "Photograph", audio: "photograph.mp3" },
+          { name: "Thinking Out Loud", audio: "thinkingoutloud.mp3" },
+          { name: "Castle on the Hill", audio: "castleonthehill.mp3" },
+          { name: "Bad Habits", audio: "badhabits.mp3" },
+          { name: "Galway Girl", audio: "galwaygirls.mp3" },
+          { name: "Dive", audio: "dive.mp3" },
+          { name: "Lego House", audio: "legohouse.mp3" },
+          { name: "Supermarket Flowers", audio: "supermarketflower.mp3" }
+        ]
+      },
+      {
+        name: "Billie Eilish",
+        genre: "Pop / Alternative",
+        img: "billieeilish.jpg",
+        about: "Billie Eilish is an American singer-songwriter known for her distinctive voice and dark, edgy pop music..",
+        topTracks: [
+          { name: "Bad Guy", audio: "badguy.mp3" },
+          { name: "Ocean Eyes", audio: "oceaneyes.mp3" },
+          { name: "Everything I Wanted", audio: "everythingiwanted.mp3" },
+          { name: "When the Party's Over", audio: "whenthepartysover.mp3" },
+          { name: "Bury a Friend", audio: "buryafriend.mp3" },
+          { name: "Therefore I Am", audio: "thereforeiam.mp3" },
+          { name: "Lovely (with Khalid)", audio: "lovely.mp3" },
+          { name: "No Time To Die", audio: "notimetodie.mp3" },
+          { name: "Happier Than Ever", audio: "happierthanever.mp3" },
+          { name: "Your Power", audio: "yourpower.mp3" }
+        ]
+      },
+      {
+        name: "Dua Lipa",
+        genre: "Pop / Dance",
+        img: "dualipa.jpg",
+        about: "Dua Lipa is an English singer-songwriter known for her catchy pop hits and disco-influenced sound..",
+        topTracks: [
+          { name: "Levitating", audio: "levitating.mp3" },
+          { name: "Don't Start Now", audio: "dontstartnow.mp3" },
+          { name: "New Rules", audio: "newrules.mp3" },
+          { name: "Physical", audio: "physical.mp3" },
+          { name: "Break My Heart", audio: "breakmyheart.mp3" },
+          { name: "IDGAF", audio: "idgf.mp3" },
+          { name: "Be The One", audio: "betheone.mp3" },
+          { name: "Future Nostalgia", audio: "futurenostalgia.mp3" },
+          { name: "Love Again", audio: "loveagain.mp3" },
+          { name: "Hallucinate", audio: "hallucinate.mp3" }
+        ]
+      },
+      {
+        name: "Adele",
+        genre: "Pop / Soul",
+        img: "adele.jpg",
+        about: "Adele is an English singer-songwriter known for her powerful voice and emotional ballads..",
+        topTracks: [
+          { name: "Hello", audio: "hello.mp3" },
+          { name: "Rolling in the Deep", audio: "rollingindeep.mp3" },
+          { name: "Someone Like You", audio: "someonelikeyou.mp3" },
+          { name: "Set Fire to the Rain", audio: "setfiretotherain.mp3" },
+          { name: "Skyfall", audio: "skyfall.mp3" },
+          { name: "Easy On Me", audio: "easyonme.mp3" },
+          { name: "When We Were Young", audio: "whenwewereyoung.mp3" },
+          { name: "Send My Love", audio: "sendmylove.mp3" },
+          { name: "Chasing Pavements", audio: "chasingpavements.mp3" },
+          { name: "Make You Feel My Love", audio: "makeyoufeelmylove.mp3" }
+        ]
+      },
+      {
+        name: "The Weeknd",
+        genre: "R&B / Pop",
+        img: "weeknds.png",
+        about: "The Weeknd is a Canadian singer-songwriter known for his unique voice, dark R&B, and chart-topping hits..",
+        topTracks: [
+          { name: "Blinding Lights", audio: "blindinglights.mp3" },
+          { name: "Save Your Tears", audio: "saveyourtears.mp3" },
+          { name: "Can't Feel My Face", audio: "cantfeelmyface.mp3" },
+          { name: "Starboy", audio: "starboy.mp3" },
+          { name: "The Hills", audio: "thehills.mp3" },
+          { name: "Heartless", audio: "heartless.mp3" },
+          { name: "I Feel It Coming", audio: "ifeelitcoming.mp3" },
+          { name: "Call Out My Name", audio: "calloutmyname.mp3" },
+          { name: "After Hours", audio: "afterhours.mp3" },
+          { name: "Die For You", audio: "dieforyou.mp3" }
+        ]
+      },
+      {
+        name: "Bruno Mars",
+        genre: "Pop / R&B",
+        img: "bruno.jpg",
+        about: "Bruno Mars is an American singer, songwriter, and performer known for catchy pop, R&B, and funk hits..",
+        topTracks: [
+          { name: "Uptown Funk", audio: "uptownfunk.mp3" },
+          { name: "Just The Way You Are", audio: "justthewayyouare.mp3" },
+          { name: "Grenade", audio: "grenade.mp3" },
+          { name: "24K Magic", audio: "24kmagic.mp3" },
+          { name: "That's What I Like", audio: "thatswhatilike.mp3" },
+          { name: "Locked Out of Heaven", audio: "lockedoutofheaven.mp3" },
+          { name: "Treasure", audio: "treasure.mp3" },
+          { name: "Finesse", audio: "finesse.mp3" },
+          { name: "Lazy Song", audio: "lazysong.mp3" },
+          { name: "When I Was Your Man", audio: "wheniwasyourman.mp3" }
+        ]
+      },
+      {
+        name: "Ariana Grande",
+        genre: "Pop • R&B",
+        img: "ariana.webp",
+        about: "Ariana Grande is an American singer and actress known for her powerful vocals and hit pop.",
+        topTracks: [
+          { name: "7 Rings", audio: "sevenrings.mp3" },
+          { name: "Positions", audio: "positions.mp3" },
+          { name: "No Tears Left To Cry", audio: ".mp3" },
+          { name: "Into You", audio: ".mp3" },
+          { name: "Problem", audio: ".mp3" },
+          { name: "Side To Side", audio: ".mp3" },
+          { name: "Break Free", audio: ".mp3" },
+          { name: "God Is A Woman", audio: ".mp3" },
+          { name: "Dangerous Woman", audio: ".mp3" },
+          { name: "One Last Time", audio: ".mp3" }
+        ]
+      },
+      {
+        name: "Shawn Mendes",
+        genre: "Pop",
+        img: "shawnmendes.jpg",
+        about: "Shawn Mendes is a Canadian singer-songwriter known for his pop hits and heartfelt, melodic ballads..",
+        topTracks: [
+          { name: "Stitches", audio: ".mp3" },
+          { name: "Treat You Better", audio: ".mp3" },
+          { name: "In My Blood", audio: ".mp3" },
+          { name: "There's Nothing Holdin' Me Back", audio: ".mp3" },
+          { name: "If I Can't Have You", audio: ".mp3" },
+          { name: "Mercy", audio: ".mp3" },
+          { name: "Lost In Japan", audio: ".mp3" },
+          { name: "Señorita", audio: ".mp3" },
+          { name: "Wonder", audio: ".mp3" },
+          { name: "Life Of The Party", audio: ".mp3" }
+        ]
+      },
+      {
+        name: "Lady Gaga",
+        genre: "Pop • Dance",
+        img: "ladygaga.jpg",
+        about: "Lady Gaga is an American singer, songwriter, and actress known for her bold style and pop hits..",
+        topTracks: [
+          { name: "Bad Romance", audio: ".mp3" },
+          { name: "Poker Face", audio: ".mp3" },
+          { name: "Shallow", audio: ".mp3" },
+          { name: "Born This Way", audio: ".mp3" },
+          { name: "Just Dance", audio: ".mp3" },
+          { name: "The Edge of Glory", audio: ".mp3" },
+          { name: "Alejandro", audio: ".mp3" },
+          { name: "Million Reasons", audio: ".mp3" },
+          { name: "Applause", audio: ".mp3" },
+          { name: "Dance in the Dark", audio: ".mp3" }
+        ]
+      },
+      {
+        name: "Imagine Dragons",
+        genre: "Pop Rock",
+        img: "imaginedragons.jpg",
+        about: "Imagine Dragons is an American pop-rock band known for their anthemic hits and energetic, genre-blending sound.",
+        topTracks: [
+          { name: "Believer", audio: ".mp3" },
+          { name: "Thunder", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-32.mp3" },
+          { name: "Radioactive", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-33.mp3" },
+          { name: "Demons", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-34.mp3" },
+          { name: "Whatever It Takes", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-35.mp3" },
+          { name: "Natural", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-36.mp3" },
+          { name: "On Top of the World", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-37.mp3" },
+          { name: "I Bet My Life", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-38.mp3" },
+          { name: "Bad Liar", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-39.mp3" },
+          { name: "It's Time", audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-40.mp3" }
+        ]
+      },
+      {
+        name: "Coldplay",
+        genre: "Alternative Rock",
+        img: "coldplay.jpg",
+        about: "Coldplay is a British band known for their melodic rock music and anthemic, emotional songs.",
+        topTracks: [
+          { name: "Yellow", audio: ".mp3" },
+          { name: "Viva La Vida", audio: ".mp3" },
+          { name: "Fix You", audio: ".mp3" },
+          { name: "Clocks", audio: ".mp3" },
+          { name: "The Scientist", audio: ".mp3" },
+          { name: "Adventure of a Lifetime", audio: ".mp3" },
+          { name: "Paradise", audio: ".mp3" },
+          { name: "Hymn for the Weekend", audio: ".mp3" },
+          { name: "Trouble", audio: ".mp3" },
+          { name: "Shiver", audio: ".mp3" }
+        ]
+      },
+      {
+        name: "BTS",
+        genre: "K-pop",
+        img: "bts.jpg",
+        about: "BTS is a South Korean boy band known for their catchy K-pop songs and global influence..",
+        topTracks: [
+          { name: "Dynamite", audio: "track1.mp3" },
+          { name: "Butter", audio: "track2.mp3" },
+          { name: "Boy With Luv", audio: "track3.mp3" },
+          { name: "Fake Love", audio: "track4.mp3" },
+          { name: "Blood Sweat & Tears", audio: "track5.mp3" },
+          { name: "Mic Drop", audio: "track6.mp3" },
+          { name: "DNA", audio: "track7.mp3" },
+          { name: "Idol", audio: "track8.mp3" },
+          { name: "Spring Day", audio: "track9.mp3" },
+          { name: "Life Goes On", audio: "track10.mp3" }
+        ]
+      },
+      {
+        name: "BLACKPINK",
+        genre: "K-pop",
+        img: "blackpink.jpg",
+        about: "BLACKPINK is a South Korean girl group known for their powerful K-pop hits and global popularity..",
+        topTracks: [
+          { name: "Kill This Love", audio: "track11.mp3" },
+          { name: "How You Like That", audio: "track12.mp3" },
+          { name: "DDU-DU DDU-DU", audio: "track13.mp3" },
+          { name: "BOOMBAYAH", audio: "track14.mp3" },
+          { name: "As If It's Your Last", audio: "track15.mp3" },
+          { name: "Lovesick Girls", audio: "track16.mp3" },
+          { name: "Whistle", audio: "track17.mp3" },
+          { name: "Forever Young", audio: "track18.mp3" },
+          { name: "Pretty Savage", audio: "track19.mp3" },
+          { name: "Ice Cream", audio: "track20.mp3" }
+        ]
+      },
+      {
+        name: "Post Malone",
+        genre: "Hip-Hop • Pop",
+        img: "postmalone.webp",
+        about: "Post Malone is an American singer and rapper known for blending hip-hop, pop, and rock in hit songs..",
+        topTracks: [
+          { name: "Circles", audio: "track21.mp3" },
+          { name: "Rockstar", audio: "track22.mp3" },
+          { name: "Sunflower", audio: "track23.mp3" },
+          { name: "Better Now", audio: "track24.mp3" },
+          { name: "Congratulations", audio: "track25.mp3" },
+          { name: "Wow.", audio: "track26.mp3" },
+          { name: "Goodbyes", audio: "track27.mp3" },
+          { name: "Psycho", audio: "track28.mp3" },
+          { name: "I Fall Apart", audio: "track29.mp3" },
+          { name: "Saint-Tropez", audio: "track30.mp3" }
+        ]
+      },
+      {
+        name: "Doja Cat",
+        genre: "Pop • Hip-Hop",
+        img: "dojacat.avif",
+        about: "Doja Cat is an American singer and rapper known for her playful style and viral pop-rap hits.",
+        topTracks: [
+          { name: "Say So", audio: "track31.mp3" },
+          { name: "Kiss Me More", audio: "track32.mp3" },
+          { name: "Woman", audio: "track33.mp3" },
+          { name: "Need to Know", audio: "track34.mp3" },
+          { name: "Juicy", audio: "track35.mp3" },
+          { name: "Streets", audio: "track36.mp3" },
+          { name: "Like That", audio: "track37.mp3" },
+          { name: "Boss Bitch", audio: "track38.mp3" },
+          { name: "Get Into It (Yuh)", audio: "track39.mp3" },
+          { name: "Mooo!", audio: "track40.mp3" }
+        ]
+      },
+      {
+        name: "Sia",
+        genre: "Pop",
+        img: "sia.jpg",
+        about: "Sia is an Australian singer-songwriter known for her powerful voice, emotive songs, and distinctive artistic style..",
+        topTracks: [
+          { name: "Chandelier", audio: "track41.mp3" },
+          { name: "Cheap Thrills", audio: "track42.mp3" },
+          { name: "Elastic Heart", audio: "track43.mp3" },
+          { name: "The Greatest", audio: "track44.mp3" },
+          { name: "Unstoppable", audio: "track45.mp3" },
+          { name: "Titanium", audio: "track46.mp3" },
+          { name: "Move Your Body", audio: "track47.mp3" },
+          { name: "Alive", audio: "track48.mp3" },
+          { name: "Never Give Up", audio: "track49.mp3" },
+          { name: "Snowman", audio: "track50.mp3" }
+        ]
+      },
+      {
+        name: "Rihanna",
+        genre: "Pop • R&B",
+        img: "rihanna.jpg",
+        about: "Rihanna is a Barbadian singer, songwriter, and businesswoman known for her chart-topping hits and bold style..",
+        topTracks: [
+          { name: "Umbrella", audio: "track51.mp3" },
+          { name: "Diamonds", audio: "track52.mp3" },
+          { name: "Work", audio: "track53.mp3" },
+          { name: "We Found Love", audio: "track54.mp3" },
+          { name: "Stay", audio: "track55.mp3" },
+          { name: "Rude Boy", audio: "track56.mp3" },
+          { name: "Only Girl (In The World)", audio: "track57.mp3" },
+          { name: "Love On The Brain", audio: "track58.mp3" },
+          { name: "S&M", audio: "track59.mp3" },
+          { name: "Where Have You Been", audio: "track60.mp3" }
+        ]
+      },
+      {
+        name: "Kanye West",
+        genre: "Hip-Hop",
+        img: "kaynewest.webp",
+        about: "Kanye West is an American rapper, producer, and fashion designer known for his influential music and controversial persona..",
+        topTracks: [
+          { name: "Stronger", audio: "track61.mp3" },
+          { name: "Gold Digger", audio: "track62.mp3" },
+          { name: "Heartless", audio: "track63.mp3" },
+          { name: "All of the Lights", audio: "track64.mp3" },
+          { name: "Power", audio: "track65.mp3" },
+          { name: "Flashing Lights", audio: "track66.mp3" },
+          { name: "Good Life", audio: "track67.mp3" },
+          { name: "Runaway", audio: "track68.mp3" },
+          { name: "Famous", audio: "track69.mp3" },
+          { name: "Black Skinhead", audio: "track70.mp3" }
+        ]
+      },
+      {
+        name: "Justin Bieber",
+        genre: "Pop • R&B",
+        img: "justin.webp",
+        about: "Justin Bieber is a Canadian singer known for his chart-topping pop and R&B hits..",
+        topTracks: [
+          { name: "Sorry", audio: "track71.mp3" },
+          { name: "Peaches", audio: "track72.mp3" },
+          { name: "Baby", audio: "track73.mp3" },
+          { name: "Love Yourself", audio: "track74.mp3" },
+          { name: "What Do You Mean?", audio: "track75.mp3" },
+          { name: "Yummy", audio: "track76.mp3" },
+          { name: "Intentions", audio: "track77.mp3" },
+          { name: "Company", audio: "track78.mp3" },
+          { name: "Where Are Ü Now", audio: "track79.mp3" },
+          { name: "As Long As You Love Me", audio: "track80.mp3" }
+        ]
+      },
+      {
+        name: "Harry Styles",
+        genre: "Pop • Rock",
+        img: "harry.jpg",
+        about: "English singer.",
+        topTracks: [
+          { name: "As It Was", audio: "track81.mp3" },
+          { name: "Adore You", audio: "track82.mp3" },
+          { name: "Watermelon Sugar", audio: "track83.mp3" },
+          { name: "Sign of the Times", audio: "track84.mp3" },
+          { name: "Falling", audio: "track85.mp3" },
+          { name: "Golden", audio: "track86.mp3" },
+          { name: "Kiwi", audio: "track87.mp3" },
+          { name: "Lights Up", audio: "track88.mp3" },
+          { name: "Treat People With Kindness", audio: "track89.mp3" },
+          { name: "Fine Line", audio: "track90.mp3" }
+        ]
+      },
+      {
+        name: "Kendrick Lamar",
+        genre: "Hip-Hop",
+        img: "kendrick.jpg",
+        about: "American rapper.",
+        topTracks: [
+          { name: "HUMBLE.", audio: "track91.mp3" },
+          { name: "Alright", audio: "track92.mp3" },
+          { name: "DNA.", audio: "track93.mp3" },
+          { name: "King Kunta", audio: "track94.mp3" },
+          { name: "Swimming Pools", audio: "track95.mp3" },
+          { name: "Bitch, Don't Kill My Vibe", audio: "track96.mp3" },
+          { name: "Love.", audio: "track97.mp3" },
+          { name: "LOYALTY.", audio: "track98.mp3" },
+          { name: "Money Trees", audio: "track99.mp3" },
+          { name: "Poetic Justice", audio: "track100.mp3" }
+        ]
+      },
+      {
+        name: "Nicki Minaj",
+        genre: "Hip-Hop",
+        img: "nicki.jpg",
+        about: "Trinidadian rapper.",
+        topTracks: [
+          { name: "Super Bass", audio: "track101.mp3" },
+          { name: "Anaconda", audio: "track102.mp3" },
+          { name: "Starships", audio: "track103.mp3" },
+          { name: "Bang Bang", audio: "track104.mp3" },
+          { name: "Moment 4 Life", audio: "track105.mp3" },
+          { name: "Pound The Alarm", audio: "track106.mp3" },
+          { name: "Only", audio: "track107.mp3" },
+          { name: "Beez In The Trap", audio: "track108.mp3" },
+          { name: "Truffle Butter", audio: "track109.mp3" },
+          { name: "Chun-Li", audio: "track110.mp3" }
+        ]
+      },
+      {
+        name: "Drake",
+        genre: "Hip-Hop",
+        img: "drake.webp",
+        about: "Canadian rapper.",
+        topTracks: [
+          { name: "God's Plan", audio: "track111.mp3" },
+          { name: "Hotline Bling", audio: "track112.mp3" },
+          { name: "In My Feelings", audio: "track113.mp3" },
+          { name: "One Dance", audio: "track114.mp3" },
+          { name: "Started From The Bottom", audio: "track115.mp3" },
+          { name: "Nice For What", audio: "track116.mp3" },
+          { name: "Nonstop", audio: "track117.mp3" },
+          { name: "Best I Ever Had", audio: "track118.mp3" },
+          { name: "Take Care", audio: "track119.mp3" },
+          { name: "Hold On, We're Going Home", audio: "track120.mp3" }
+        ]
+      }
+    ];
+
+
+
+
+    // ---------------------------
+    // RENDERING LOGIC
+    // ---------------------------
+
+    const bollywoodContainer = document.getElementById('bollywood-grid');
+    const hollywoodContainer = document.getElementById('hollywood-grid');
+
+    // Bollywood
+    bollywoodArtists.forEach((artist, index) => {
+      const col = document.createElement('div');
+      col.className = "col-12 col-sm-6 col-md-4 col-lg-3";
+      col.innerHTML = `
+    <div class="glass-card text-center" data-type="bollywood" data-index="${index}">
+      <img src="${artist.img}"class="rounded-circle mb-2" style="width:120px;height:120px;object-fit:cover;">
+      <h5>${artist.name}</h5>
+      <p>${artist.genre}</p>
+      <p style="font-size:0.85rem;">${artist.about}</p>
+    </div>
+  `;
+      bollywoodContainer.appendChild(col);
+    });
+
+    // Hollywood
+    artists.forEach((artist, index) => {
+      const col = document.createElement('div');
+      col.className = "col-12 col-sm-6 col-md-4 col-lg-3";
+      col.innerHTML = `
+    <div class="glass-card text-center" data-type="hollywood" data-index="${index}">
+      <img src="${artist.img}"class="rounded-circle mb-2" style="width:120px;height:120px;object-fit:cover;">
+      <h5>${artist.name}</h5>
+      <p>${artist.genre}</p>
+      <p style="font-size:0.85rem;">${artist.about}</p>
+    </div>
+  `;
+      hollywoodContainer.appendChild(col);
+    });
+
+    // ---------------------------
+    // MODAL LOGIC
+    // ---------------------------
+    const playlistModal = new bootstrap.Modal(document.getElementById('playlistModal'));
+    const modalArtistImg = document.getElementById('modalArtistImg');
+    const modalArtistName = document.getElementById('modalArtistName');
+    const modalTrackList = document.getElementById('modalTrackList');
+    const modalAudio = document.getElementById('modalAudio');
+
+    let currentTrackIndex = 0;
+    let currentArtist = null;
+
+    function showPlaylist(artist) {
+      currentArtist = artist;
+      currentTrackIndex = 0;
+
+      modalArtistImg.src = artist.img;
+      modalArtistName.textContent = artist.name;
+      modalTrackList.innerHTML = '';
+
+      artist.topTracks.forEach((track, i) => {
+        const trackDiv = document.createElement('div');
+        trackDiv.className = 'text-success d-flex justify-content-between align-items-center p-2';
+        trackDiv.innerHTML = `
+      <span>${track.name}</span>
+      <button class="btn btn-outline-info btn-sm">Play</button>
+    `;
+
+        const playBtn = trackDiv.querySelector('button');
+
+        // Add click listener for play + animation
+        playBtn.addEventListener('click', (e) => {
+          currentTrackIndex = i;
+          modalAudio.src = track.audio;
+          modalAudio.play();
+
+          // Remove pulse from all buttons first
+          modalTrackList.querySelectorAll('button').forEach(btn => btn.classList.remove('btn-pulse'));
+
+          // Add pulse to the clicked button
+          e.target.classList.add('btn-pulse');
+        });
+
+        modalTrackList.appendChild(trackDiv);
+      });
+
+      // Set the first track in the audio player
+      modalAudio.src = artist.topTracks[0].audio;
+      playlistModal.show();
+    };
+
+    // Remove pulse animation when track ends
+    modalAudio.addEventListener('ended', () => {
+      modalTrackList.querySelectorAll('button').forEach(btn => btn.classList.remove('btn-pulse'));
+    });
+
+
+    // Click listener for both categories
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('.glass-card');
+      if (!card) return;
+
+      const type = card.getAttribute('data-type');
+      const index = card.getAttribute('data-index');
+
+      if (type === "bollywood") showPlaylist(bollywoodArtists[index]);
+      else showPlaylist(artists[index]);
+    });
+
+    
+ // Modal Controls
+document.getElementById('playBtn').addEventListener('click', () => {
+  modalAudio.paused ? modalAudio.play() : modalAudio.pause();
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  currentTrackIndex =
+    (currentTrackIndex + 1) % currentArtist.topTracks.length;
+
+  modalAudio.src = currentArtist.topTracks[currentTrackIndex].audio;
+  modalAudio.play();
+});
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  currentTrackIndex =
+    (currentTrackIndex - 1 + currentArtist.topTracks.length) %
+    currentArtist.topTracks.length;
+
+  modalAudio.src = currentArtist.topTracks[currentTrackIndex].audio;
+  modalAudio.play();
+});
+
+  </script>
+
+</body>
+
+</html>

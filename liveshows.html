@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Shows | RhythmX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+  <style>
+    body {
+      background: linear-gradient(to bottom, #101018, #121212);
+      color: #f8f9fa;
+    }
+
+    a {
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(0, 0, 0, 0.7) !important;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-link {
+      color: #f8f9fa !important;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #0ff !important;
+      text-shadow: 0 0 8px #0ff;
+    }
+
+    /* ================= BUTTON ================= */
+    .btn-neon {
+      padding: 0.4rem 1rem;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      border: none;
+      color: #000;
+      background: linear-gradient(90deg, #0ff, #f0f);
+      transition: all 0.3s;
+    }
+
+    .btn-neon:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero-section {
+      position: relative;
+      height: 700px;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-section h1 {
+      font-weight: 700;
+      background: linear-gradient(90deg, #0ff, #f0f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 3rem;
+    }
+
+    .hero-section p {
+      text-shadow: 0 0 10px #0ff, 0 0 20px #ff00ff;
+    }
+
+    .neon-cyan {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #0ff;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+    }
+
+    .show-card {
+      width: 100%;
+      min-height: 320px;
+      background-color: #1a1a2e;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #2a2a3d;
+      box-shadow: 0 0 12px rgba(0, 255, 255, .25);
+      transition: all .3s ease;
+      display: flex;
+    }
+
+
+    .show-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 20px #0ff;
+    }
+
+    .show-card .col-lg-4 {
+      padding: 0;
+      max-height: 320px;
+    }
+
+    .show-image {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 1rem 0 0 1rem;
+    }
+
+
+
+
+    .show-card:hover .show-image {
+      transform: scale(1.08);
+    }
+
+    /* Content Column */
+    .show-card .col-lg-8 {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+    }
+
+    .text-gold {
+      background: linear-gradient(90deg, #0ff, #f0f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .btn-neon {
+      padding: .45rem 1.1rem;
+      font-weight: 600;
+      border-radius: .5rem;
+      background: linear-gradient(90deg, #0ff, #f0f);
+      color: #000;
+      border: none;
+    }
+
+    .btn-neon:hover {
+      box-shadow: 0 0 7px #0ff;
+    }
+
+    i {
+      color: #0ff;
+      margin-right: 6px;
+    }
+
+    .btn-ticket {
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #f0f, #0ff);
+      color: #000;
+      border: none;
+      width: fit-content;
+    }
+
+    .btn-ticket i {
+      font-size: 0.8rem;
+    }
+
+    .btn-ticket:hover {
+      box-shadow: 0 0 7px #0ff;
+    }
+
+
+    #showsContainer {
+      margin-left: 15px;
+      margin-right: auto;
+    }
+
+    
+    footer {
+      background-color: #101018;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: #aaa;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+
+    .footer-social {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+
+      <!-- Logo + Brand with Music Icon -->
+      <a class="navbar-brand d-flex align-items-center fw-bold fs-2 me-4" href="index.html">
+        <i class="bi bi-headphones fs-3 me-2 text-info"></i>
+
+        <span style="background: linear-gradient(90deg,#0ff,#f0f);
+                   -webkit-background-clip:text;
+                   -webkit-text-fill-color:transparent;">
+          Rhythm Store
+        </span>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu"
+        aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="artists.html">Artists</a>
+          </li>
+
+          <!-- Albums Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Albums
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="album.html">Albums</a></li>
+              <li><a class="dropdown-item" href="books.html">Books&Magazines</a></li>
+            </ul>
+          </li>
+
+          <!-- Offers Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Offers
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="offers.html">Current Offers</a></li>
+              <li><a class="dropdown-item" href="pricelist.html">Price List</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="liveshows.html">Live Shows</a>
+          </li>
+
+          <a href="membership.html" class="btn btn-neon btn-sm">
+            <i class="bi bi-gem me-1"></i> Membership
+          </a>
+
+
+
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section position-relative overflow-hidden">
+    <video autoplay muted loop class="hero-video">
+      <source src="concert.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="overlay">
+      <div class="container text-center text-white">
+        <h1 class="display-3  mb-4">Live Shows</h1>
+        <p class="lead mb-4">Curated live performances — from intimate acoustics to legendary concerts.</p>
+        <a href="#albums-section" class="btn btn-neon btn-lg">Upcoming Live Shows</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container text-center mb-5">
+      <h2 class="display-5 fw-bold neon-cyan">Experience Music Live</h2>
+      <p class="col-md-8 mx-auto">
+        From intimate acoustic sessions to electrifying stage performances —
+        discover live music the way it’s meant to be experienced.
+      </p>
+    </div>
+  </section>
+
+
+
+  <section class="py-5">
+    <div class="container-fluid px-4 px-lg-5">
+
+
+      <!-- Show 1 -->
+      <div class=" show-card mb-4 align-items-center">
+        <div class="col-lg-4">
+          <img src="atif.jpg" class="show-image w-100" alt="Soulful Nights">
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <h3 class="fw-bold">Soulful Nights</h3>
+              <p class="text-gold">Atif Aslam</p>
+            </div>
+            <div class="price text-gold">$120</div>
+          </div>
+
+          <p>
+            A soulful live performance featuring Atif Aslam’s greatest hits and emotional melodies.
+          </p>
+
+          <div class="row small mb-4">
+            <div class="col-md-3"><i class="fa-regular fa-calendar"></i> Feb 10, 2025</div>
+            <div class="col-md-3"><i class="fa-regular fa-clock"></i> 8:30 PM</div>
+            <div class="col-md-3"><i class="fa-solid fa-location-dot"></i> Main Stage</div>
+            <div class="col-md-3"><i class="fa-solid fa-users"></i> 200 seats</div>
+          </div>
+
+          <button class="btn btn-ticket">
+            <i class="fa-solid fa-ticket"></i> Get Tickets
+          </button>
+        </div>
+      </div>
+
+      <!-- Show 2 -->
+      <div class="show-card mb-4 align-items-center">
+        <div class="col-lg-4">
+          <img src="arijit.jpg" class="show-image w-100 h-100" alt="Romantic Evenings">
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <h3 class="fw-bold">Romantic Evenings</h3>
+              <p class="text-gold">Arijit Singh</p>
+            </div>
+            <div class="price text-gold">$150</div>
+          </div>
+
+          <p>
+            Experience the magic of Arijit Singh live as he performs timeless romantic ballads.
+          </p>
+
+          <div class="row small mb-4">
+            <div class="col-md-3"><i class="fa-regular fa-calendar"></i> Feb 18, 2025</div>
+            <div class="col-md-3"><i class="fa-regular fa-clock"></i> 8:00 PM</div>
+            <div class="col-md-3"><i class="fa-solid fa-location-dot"></i> Grand Arena</div>
+            <div class="col-md-3"><i class="fa-solid fa-users"></i> 250 seats</div>
+          </div>
+
+          <button class="btn btn-ticket">
+            <i class="fa-solid fa-ticket"></i> Get Tickets
+          </button>
+        </div>
+      </div>
+
+      <!-- Show 3 -->
+      <div class=" show-card mb-4 align-items-center">
+        <div class="col-lg-4">
+          <img src="jasleen.jpg" class="show-image w-100 " alt="Acoustic Dreams">
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <h3 class="fw-bold">Acoustic Dreams</h3>
+              <p class="text-gold">Jasleen Royal</p>
+            </div>
+            <div class="price text-gold">$90</div>
+          </div>
+
+          <p>
+            An intimate acoustic session with Jasleen Royal featuring soulful originals.
+          </p>
+
+          <div class="row small mb-4">
+            <div class="col-md-3"><i class="fa-regular fa-calendar"></i> Feb 25, 2025</div>
+            <div class="col-md-3"><i class="fa-regular fa-clock"></i> 7:30 PM</div>
+            <div class="col-md-3"><i class="fa-solid fa-location-dot"></i> Lounge Stage</div>
+            <div class="col-md-3"><i class="fa-solid fa-users"></i> 120 seats</div>
+          </div>
+
+          <button class="btn btn-ticket">
+            <i class="fa-solid fa-ticket"></i> Get Tickets
+          </button>
+        </div>
+      </div>
+
+      <!-- Show 4 -->
+      <div class=" show-card mb-4 align-items-center">
+        <div class="col-lg-4">
+          <img src="billie.jpg" class="show-image w-100" alt="Neon Echoes Tour">
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <h3 class="fw-bold">Neon Echoes Tour</h3>
+              <p class="text-gold">Billie Eilish</p>
+            </div>
+            <div class="price text-gold">$180</div>
+          </div>
+
+          <p>
+            A visually immersive live concert by Billie Eilish with global chart-topping hits.
+          </p>
+
+          <div class="row small mb-4">
+            <div class="col-md-3"><i class="fa-regular fa-calendar"></i> Mar 5, 2025</div>
+            <div class="col-md-3"><i class="fa-regular fa-clock"></i> 9:00 PM</div>
+            <div class="col-md-3"><i class="fa-solid fa-location-dot"></i> Open Air Arena</div>
+            <div class="col-md-3"><i class="fa-solid fa-users"></i> 300 seats</div>
+          </div>
+
+          <button class="btn btn-ticket">
+            <i class="fa-solid fa-ticket"></i> Get Tickets
+          </button>
+        </div>
+      </div>
+
+      <!-- Show 5 -->
+      <div class=" show-card mb-4 align-items-center">
+        <div class="col-lg-4">
+          <img src="oli.jpg" class="show-image w-100" alt="GUTS World Night">
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <h3 class="fw-bold">GUTS World Night</h3>
+              <p class="text-gold">Olivia Rodrigo</p>
+            </div>
+            <div class="price text-gold">$160</div>
+          </div>
+
+          <p>
+            Olivia Rodrigo brings her high-energy performance and emotional pop anthems live.
+          </p>
+
+          <div class="row small mb-4">
+            <div class="col-md-3"><i class="fa-regular fa-calendar"></i> Mar 14, 2025</div>
+            <div class="col-md-3"><i class="fa-regular fa-clock"></i> 8:30 PM</div>
+            <div class="col-md-3"><i class="fa-solid fa-location-dot"></i> Main Stage</div>
+            <div class="col-md-3"><i class="fa-solid fa-users"></i> 220 seats</div>
+          </div>
+
+          <button class="btn btn-ticket">
+            <i class="fa-solid fa-ticket"></i> Get Tickets
+          </button>
+        </div>
+      </div>
+
+      <!-- Show 6 -->
+      <div class="show-card mb-4 align-items-center">
+        <div class="col-lg-4">
+          <img src="alia.jpg" class="show-image w-100" alt="Coke Studio Live">
+        </div>
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <h3 class="fw-bold">Coke Studio Live</h3>
+              <p class="text-gold">Ali Zafar</p>
+            </div>
+            <div class="price text-gold">$110</div>
+          </div>
+
+          <p>
+            Ali Zafar performs his most loved tracks in an electrifying Coke Studio style show.
+          </p>
+
+          <div class="row small mb-4">
+            <div class="col-md-3"><i class="fa-regular fa-calendar"></i> Mar 22, 2025</div>
+            <div class="col-md-3"><i class="fa-regular fa-clock"></i> 8:00 PM</div>
+            <div class="col-md-3"><i class="fa-solid fa-location-dot"></i> Main Stage</div>
+            <div class="col-md-3"><i class="fa-solid fa-users"></i> 180 seats</div>
+          </div>
+
+          <button class="btn btn-ticket">
+            <i class="fa-solid fa-ticket"></i> Get Tickets
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+      <!-- Footer -->
+<footer class="bg-dark text-light w-100 mt-5">
+  <div class="container-fluid px-5 pt-5 pb-4">
+    <div class="row">
+      
+      <!-- About / Brand -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">RhythmX</h5>
+        <p>Your ultimate music hub — concerts, albums, artists & instruments all in one place.</p>
+        <p>Visit us: 123 Music Street, Your City</p>
+        <p>Email: info@rhythmx.com | Phone: +1 234 567 890</p>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="artists.html" class="footer-link">Artists</a></li>
+          <li><a href="album.html" class="footer-link">Albums</a></li>
+          <li><a href="membership.html" class="footer-link">Membership</a></li>
+          <li><a href="contact.html" class="footer-link">Contact</a></li>
+          <li><a href="liveshows.html" class="footer-link">Live Shows</a></li>
+        </ul>
+      </div>
+      
+      <!-- Services -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">Services</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="footer-link">Music Lessons</a></li>
+          <li><a href="#" class="footer-link">Instrument Rentals</a></li>
+          <li><a href="#" class="footer-link">Event Bookings</a></li>
+          <li><a href="#" class="footer-link">Custom Playlists</a></li>
+        </ul>
+      </div>
+      
+      <!-- Newsletter -->
+      <div class="col-md-3 mb-4">
+        <h5 class="neon mb-3">Newsletter</h5>
+        <p>Subscribe for the latest music updates, events & offers.</p>
+        <form class="d-flex flex-column flex-sm-row gap-2">
+          <input type="email" class="form-control" placeholder="Email Address" required>
+          <button class="btn btn-neon" type="submit">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary">
+
+    <!-- Social & Copyright -->
+    <div class="text-center">
+      <p>&copy; 1985-2025 RhythmX. All Rights Reserved.</p>
+      <a href="#" class="footer-social me-2"><i class="bi bi-facebook fs-4"></i></a>
+      <a href="#" class="footer-social me-2"><i class="bi bi-instagram fs-4"></i></a>
+      <a href="#" class="footer-social me-2"><i class="bi bi-twitter fs-4"></i></a>
+      <a href="#" class="footer-social"><i class="bi bi-youtube fs-4"></i></a>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+
+</html>

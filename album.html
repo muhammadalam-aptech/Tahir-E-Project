@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RhythmX Music Store</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Theme */
+        body {
+            
+            background: linear-gradient(to bottom, #101018, #121212);
+            color: #f8f9fa;
+        }
+
+        a {
+            text-decoration: none;
+            
+        }
+
+          /* Navbar */
+     .navbar {
+      background: rgba(0, 0, 0, 0.7) !important;
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-link {
+      color: #f8f9fa !important;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: #0ff !important;
+      text-shadow: 0 0 8px #0ff;
+    }
+
+    .btn-neon {
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: none;
+  color: #000;
+  background: linear-gradient(90deg, #0ff, #f0f);
+  transition: all 0.3s;
+}
+.btn-neon:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+
+        /* Hero Section Styles */
+        .hero-section {
+             position: relative;
+            height: 100vh;
+           overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-section h1 {
+            font-weight: 700;
+            background: linear-gradient(90deg, #0ff, #f0f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3rem;
+        }
+
+        .hero-section p {
+            text-shadow: 0 0 10px #0ff, 0 0 20px #ff00ff;
+        }
+
+        /* Album Cards */
+        .album-card {
+            border-radius: 1rem;
+            overflow: hidden;
+            background-color: #1a1a2e;
+            border: 1px solid #2a2a3d;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .album-card:hover {
+            transform: translateY(-8px);
+            border-color: #0ff;
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.6);
+        }
+
+        .album-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .album-card:hover .album-image {
+            transform: scale(1.1);
+        }
+
+        /* Overlay */
+        .album-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(26, 26, 46, 0.95), rgba(26, 26, 46, 0));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .album-card:hover .album-overlay {
+            opacity: 1;
+        }
+
+        .badge-type {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background-color: #0ff;
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(0, 255, 255, 0.3);
+            border: none;
+            border-radius: 50%;
+            padding: 0.25rem 0.4rem;
+            opacity: 0;
+            transition: opacity 0.3s, background 0.3s;
+        }
+
+        .album-card:hover .heart-btn {
+            opacity: 1;
+        }
+
+        .btn-overlay {
+            width: 100%;
+        }
+
+        h2.display-5 {
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff, 0 0 20px #ff00ff;
+        }
+
+        p.text-muted {
+            color: #b0b0b0 !important;
+        }
+
+        /* Filters */
+        .form-control,
+        .form-select {
+            background-color: #121121;
+            color: #f8f9fa;
+            border: 1px solid #2a2a3d;
+        }
+
+        .form-control::placeholder {
+            color: #b0b0b0;
+        }
+
+        .form-select option {
+            background-color: #121121;
+            color: #f8f9fa;
+        }
+
+        /* Neon Button Styling */
+        .btn-outline-warning {
+            color: rgb(0, 255, 187);
+            border-color: rgb(0, 255, 251);
+            text-shadow: 0 0 8px #0ff, 0 0 20px #ff00ff;
+        }
+
+        .btn-outline-warning:hover {
+            color: #000;
+            background-color: transparent;
+            border-color: #0ff;
+            box-shadow: 0 0 15px #0ff;
+        }
+
+        
+  
+    footer {
+      background-color: #101018;
+      padding-top: 3rem;
+      padding-bottom: 2rem;
+    }
+
+    .footer-link {
+      color: #aaa;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-link:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+
+    .footer-social {
+      color: #aaa;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-social:hover {
+      color: #0ff;
+      text-shadow: 0 0 5px #0ff, 0 0 15px #f0f;
+    }
+    .tahir h2 {
+      font-weight: 600;
+  font-size: 60px;
+   color: #0ff;
+  text-shadow: 0 0 5px #0ff, 0 0 15px #0ff;
+
+}
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+
+      <!-- Logo + Brand with Music Icon -->
+      <a class="navbar-brand d-flex align-items-center fw-bold fs-2 me-4" href="index.html">
+        <i class="bi bi-headphones fs-3 me-2 text-info"></i>
+
+        <span style="background: linear-gradient(90deg,#0ff,#f0f);
+                   -webkit-background-clip:text;
+                   -webkit-text-fill-color:transparent;">
+          Rhythm Store
+        </span>
+      </a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu"
+        aria-controls="navmenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+
+
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="artists.html">Artists</a>
+          </li>
+
+          <!-- Albums Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Albums
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="album.html"> Albums</a></li>
+              <li><a class="dropdown-item" href="books.html">Books&Magazines</a></li>
+            </ul>
+          </li>
+
+          <!-- Offers Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Offers
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="offers.html">Current Offers</a></li>
+              <li><a class="dropdown-item" href="pricelist.html">Price List</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="liveshows.html">Live Shows</a>
+          </li>
+
+          <a href="membership.html" class="btn btn-neon btn-sm">
+            <i class="bi bi-gem me-1"></i> Membership
+          </a> >
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section position-relative overflow-hidden">
+        <video autoplay muted loop class="hero-video">
+            <source src="julian.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="overlay">
+            <div class="container text-center text-white">
+                <h1 class="display-3 fw-bold mb-4">Welcome to RhythmX</h1>
+                <p class="lead mb-4">Where emotions find their rhythm</p>
+                <a href="#albums-section" class="btn btn-neon btn-lg"> Explore Our Albums </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main class="pt-5 mt-5">
+        <!-- Featured Albums -->
+        <section class="py-5">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+                    <div>
+                        <h2 class="display-5 fw-bold mb-2">Featured <span>Albums</span></h2>
+                        <p class="text-muted">Handpicked classics and new releases</p>
+                    </div>
+                    <a href="#albums-section" class="btn btn-outline-warning mt-3 mt-md-0">View All Albums</a>
+                </div>
+                <div class="row g-4" id="featured-albums"></div>
+            </div>
+        </section>
+
+        <!-- Albums Section -->
+        <section class="py-5" id="albums-section">
+            <div class="container">
+                <!-- Filters -->
+                <div class="row mb-4 g-2">
+                    <div class="col-md-4 position-relative">
+                        <i class="bi bi-search position-absolute"
+                            style="left: 10px; top: 50%; transform: translateY(-50%);"></i>
+                        <input type="text" id="searchInput" class="form-control ps-4"
+                            placeholder="Search by title, artist, or year...">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="categoryFilter" class="form-select">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="typeFilter" class="form-select">
+                            <option value="all">All Types</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex toggle-view">
+                        <button class="btn btn-outline-light flex-fill me-1" id="gridBtn"><i
+                                class="bi bi-grid-3x3-gap"></i></button>
+                        <button class="btn btn-outline-light flex-fill" id="listBtn"><i class="bi bi-list"></i></button>
+                    </div>
+                </div>
+
+                <p class="text-muted" id="albumCount"></p>
+                <div class="row g-4" id="albumsGrid"></div>
+                <div class="text-center py-4" id="noAlbums" style="display:none;">
+                    <p class="text-muted h5">No albums found matching your criteria</p>
+                </div>
+            </div>
+        </section>
+
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-light">
+      <div class="container-fluid px-5 pt-5 pb-4">
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">RhythmX</h5>
+            <p>Your ultimate music hub — concerts, albums, artists & instruments all in one place.</p>
+            <p>Visit us: 123 Music Street, Your City</p>
+            <p>Email: info@rhythmx.com | Phone: +1 234 567 890</p>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="artists.html" class="footer-link">Artists</a></li>
+              <li><a href="album.html" class="footer-link">Albums</a></li>
+              <li><a href="membership.html" class="footer-link">Membership</a></li>
+              <li><a href="#" class="footer-link">Contact</a></li>
+              <li><a href="#" class="footer-link">Live Shows</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Services</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="footer-link">Music Lessons</a></li>
+              <li><a href="#" class="footer-link">Instrument Rentals</a></li>
+              <li><a href="#" class="footer-link">Event Bookings</a></li>
+              <li><a href="#" class="footer-link">Custom Playlists</a></li>
+            </ul>
+          </div>
+          <div class="col-md-3 mb-4">
+            <h5 class="neon mb-3">Newsletter</h5>
+            <p>Subscribe for the latest music updates, events & offers.</p>
+            <form class="d-flex">
+              <input type="email" class="form-control me-2" placeholder="Email Address">
+              <button class="btn btn-neon" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center">
+          <p>&copy; 1985-2025 RhythmX. All Rights Reserved.</p>
+          <a href="#" class="footer-social me-2"><i class="bi bi-facebook fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-instagram fs-4"></i></a>
+          <a href="#" class="footer-social me-2"><i class="bi bi-twitter fs-4"></i></a>
+          <a href="#" class="footer-social"><i class="bi bi-youtube fs-4"></i></a>
+        </div>
+      </div>
+    </footer>
+
+
+        <script>
+            const featuredAlbums = [
+                { "id": 1, "title": "Dark Side of the Moon", "artist": "Pink Floyd", category: "Vinyl", year: 1973, "type": "Vinyl", "price": 34.99, "image": "darkside.jpg" },
+                { "id": 2, "title": "Abbey Road", "artist": "The Beatles |Solo|", category: "bands", year: 1969, "type": "CD", "price": 19.99, "image": "abberoad.webp" },
+                { "id": 3, "title": "Thriller", "artist": "Michael Jackson|Solo|", category: "bands", year: 1983, "type": "DVD", "price": 24.99, "image": "thrillertwo.jpg" },
+                { "id": 4, "title": "DDLJ", "artist": "Shah Rukh Khan & Kajol", category: "Movies", year: 1995, "type": "Tape (Bollywood)", "price": 9.99, "image": "tahir.jpg" },
+            ];
+
+            const albums = [
+                { id: 4, title: "Back in Black", artist: "AC/DC", type: "Vinyl", category: "bands", year: 1980, price: 29.99, image: "backinblack.png" },
+                { id: 12, title: "Lagaan OST", artist: "A.R. Rahman", type: "cd", category: "movies", year: 2001, price: 13.99, image: "lagaan.jpg" },
+                { id: 13, title: "Sholay OST", artist: "R.D. Burman", type: "vinyl", category: "movies", year: 1975, price: 22.99, image: "sholay.webp" },
+                { id: 16, title: "Barfi OST", artist: "Pritam", type: "dvd", category: "movies", year: 2012, price: 18.99, image: "barfi.jpg" },
+
+                { id: 17, title: "Rock On OST", artist: "Shankar-Ehsaan-Loy", type: "cd", category: "movies", year: 2008, price: 14.99, image: "rockon.jpg" },
+
+                { id: 18, title: "Zindagi Na Milegi OST", artist: "Shankar-Ehsaan-Loy", type: "cd", category: "movies", year: 2011, price: 15.99, image: "znmd.jpg" },
+
+                { id: 19, title: "Kal Ho Naa Ho OST", artist: "Shankar-Ehsaan-Loy", type: "cd", category: "movies", year: 2003, price: 13.99, image: "honaho.jpg" },
+
+                { id: 20, title: "Ae Dil Hai Mushkil OST", artist: "Pritam", type: "cd", category: "movies", year: 2016, price: 15.49, image: "adhm.jpg" },
+
+                { id: 101, title: "Kabhi Kabhie OST", artist: "Khayyam", type: "cd", category: "movies", year: 1976, price: 12.99, image: "kabhi.jpg" },
+
+                { id: 102, title: "Mughal-E-Azam OST", artist: "Naushad", type: "cd", category: "movies", year: 1960, price: 14.99, image: "mughaleazam.jpg" },
+
+                { id: 103, title: "Dil Se OST", artist: "A.R. Rahman", type: "cd", category: "movies", year: 1998, price: 13.49, image: "dilse.jpg" },
+
+                { id: 104, title: "Guide OST", artist: "S. D. Burman", type: "cd", category: "movies", year: 1965, price: 11.99, image: "guide.jpg" },
+
+                { id: 105, title: "Pakeezah OST", artist: "Ghulam Mohammad", type: "cd", category: "movies", year: 1972, price: 10.49, image: "pak.jpg" },
+
+                { id: 106, title: "Grease OST", artist: "Various Artists", type: "cd", category: "movies", year: 1978, price: 9.99, image: "grease.jpg" },
+
+                { id: 107, title: "Top Gun OST", artist: "Various Artists", type: "cd", category: "movies", year: 1986, price: 12.49, image: "topgun.jpg" },
+
+                { id: 123, title: "Qayamat Se Qayamat Tak", artist: "Anand–Milind", type: "tape", category: "movies", year: 1988, price: 7.99, image: "qsqt.jpg" },
+
+                { id: 124, title: "Saajan OST", artist: "Nadeem–Shravan", type: "tape", category: "movies", year: 1991, price: 6.99, image: "saajan.jpg" },
+
+                { id: 125, title: "Grease ", artist: "Various Artists", type: "tape", category: "movies", year: 1978, price: 7.49, image: "greasetape.jpg" },
+
+                { id: 126, title: "Footloose ", artist: "Kenny Loggins", type: "tape", category: "movies", year: 1984, price: 6.49, image: "footloose.jpg" },
+
+                { id: 127, title: "Rocky ", artist: "Bill Conti", type: "tape", category: "movies", year: 1976, price: 7.99, image: "rocky.jpg" },
+
+                { id: 128, title: "Saturday Night Fever", artist: "Bee Gees", type: "tape", category: "movies", year: 1977, price: 8.49, image: "snf.jpg" },
+
+                { id: 129, title: "E.T. OST ", artist: "John Williams", type: "tape", category: "movies", year: 1982, price: 7.49, image: "et.jpg" },
+
+                { id: 130, title: "Rambo OST ", artist: "Jerry Goldsmith", type: "tape", category: "movies", year: 1982, price: 8.49, image: "rambo.webp" },
+
+                { id: 131, title: "Aradhana OST", artist: "S. D. Burman", type: "vinyl", category: "movies", year: 1969, price: 24.99, image: "aradhana.jpg" },
+
+                { id: 132, title: "Bobby OST", artist: "Laxmikant–Pyarelal", type: "vinyl", category: "movies", year: 1973, price: 27.99, image: "bobby.webp" },
+
+                { id: 133, title: "Kaala Patthar OST", artist: "Rajesh Roshan", type: "vinyl", category: "movies", year: 1979, price: 22.99, image: "kaalapathar.jpg" },
+
+                { id: 134, title: "Singing in the Rain", artist: "Various Artists", type: "vinyl", category: "movies", year: 1952, price: 29.99, image: "singing.jpg" },
+
+                { id: 135, title: "West Side Story", artist: "Leonard Bernstein", type: "vinyl", category: "movies", year: 1961, price: 26.99, image: "west.avif" },
+
+                { id: 136, title: "Star Wars OST", artist: "John Williams", type: "vinyl", category: "movies", year: 1977, price: 31.99, image: "starwars.jpg" },
+
+                { id: 137, title: "Indiana Jones OST", artist: "John Williams", type: "vinyl", category: "movies", year: 1981, price: 28.49, image: "jones.jpg" },
+
+                { id: 138, title: "The Sound of Music", artist: "Rodgers & Hammerstein", type: "vinyl", category: "movies", year: 1965, price: 32.99, image: "thesound.jpg" },
+
+                { id: 139, title: "The Godfather OST", artist: "Nino Rota", type: "vinyl", category: "movies", year: 1972, price: 30.99, image: "godfather.jpg" }
+
+              
+            ];
+
+            const featuredContainer = document.getElementById('featured-albums');
+            const albumsGrid = document.getElementById('albumsGrid');
+            const albumCount = document.getElementById('albumCount');
+            const noAlbums = document.getElementById('noAlbums');
+            const searchInput = document.getElementById('searchInput');
+            const typeFilter = document.getElementById('typeFilter');
+            const categoryFilter = document.getElementById('categoryFilter');
+
+            function renderAlbums(container, albumList) {
+                container.innerHTML = '';
+                albumList.forEach(album => {
+                    const card = document.createElement('div');
+                    card.className = 'col-12 col-sm-6 col-lg-3';
+                    card.innerHTML = `
+        <div class="album-card">
+            <div class="position-relative">
+                <img src="${album.image}" class="album-image" alt="${album.title}">
+                <span class="badge badge-type">${album.type}</span>
+                <button class="heart-btn"><i class="bi bi-heart-fill text-danger"></i></button>
+                <div class="album-overlay">
+                    <h5 class="fw-bold mb-1">${album.title}</h5>
+                    <p class="text-warning mb-1">${album.artist}</p>
+                    <div class="mb-2">
+                        <span class="badge bg-warning text-dark">${album.type}</span>
+                        <span class="ms-1">${album.year}</span>
+                        <span class="ms-1 text-capitalize">${album.category}</span>
+                    </div>
+                    <p class="fw-bold h5 text-warning">$${album.price}</p>
+                    <button class="btn btn-warning btn-overlay mt-2"><i class="bi bi-play-fill me-1"></i> Preview</button>
+                </div>
+            </div>
+            <div class="p-3">
+                <h5 class="fw-semibold mb-1">${album.title}</h5>
+                <p class="text-muted mb-1">${album.artist}</p>
+                <p class="text-muted mb-3">${album.year}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <p class="fw-bold h5 mb-0">$${album.price}</p>
+                    <button class="btn btn-primary btn-sm"><i class="bi bi-cart-fill me-1"></i> Add</button>
+                </div>
+            </div>
+        </div>
+        `;
+                    container.appendChild(card);
+                });
+            }
+
+            // Filter function (unchanged)
+            function filterAlbums() {
+                const search = searchInput.value.toLowerCase();
+                const type = typeFilter.value.toLowerCase();
+                const category = categoryFilter.value.toLowerCase();
+                const filtered = albums.filter(a => {
+                    const matchesSearch = a.title.toLowerCase().includes(search) || a.artist.toLowerCase().includes(search) || a.year.toString().includes(search);
+                    const matchesType = type === 'all' || a.type.toLowerCase() === type;
+                    const matchesCategory = category === 'all' || a.category.toLowerCase() === category;
+                    return matchesSearch && matchesType && matchesCategory;
+                });
+                albumCount.textContent = `Showing ${filtered.length} albums`;
+                noAlbums.style.display = filtered.length === 0 ? 'block' : 'none';
+                renderAlbums(albumsGrid, filtered);
+            }
+
+            function populateFilters() {
+                const types = [...new Set(albums.map(a => a.type.toLowerCase()))];
+                const categories = [...new Set(albums.map(a => a.category.toLowerCase()))];
+
+                typeFilter.innerHTML = '<option value="all">All Types</option>';
+                types.forEach(type => {
+                    const option = document.createElement('option');
+                    option.value = type;
+                    option.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+                    typeFilter.appendChild(option);
+                });
+
+                categoryFilter.innerHTML = '<option value="all">All Categories</option>';
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat;
+                    option.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+                    categoryFilter.appendChild(option);
+                });
+            }
+
+            // Call before filterAlbums
+            populateFilters();
+            renderAlbums(featuredContainer, featuredAlbums);
+            filterAlbums();
+
+            function debounce(func, delay) {
+                let timeout;
+                return function (...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), delay);
+                };
+            }
+
+            searchInput.addEventListener('input', debounce(filterAlbums, 300));
+            typeFilter.addEventListener('change', filterAlbums);
+            categoryFilter.addEventListener('change', filterAlbums);
+        </script>
+
+        
+    
+</body>
+
+</html>
